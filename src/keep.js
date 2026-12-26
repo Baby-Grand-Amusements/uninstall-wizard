@@ -72,7 +72,7 @@ export async function room12() {
   });
   note.innerHTML = '&nbsp;'; const type = async t => { await sleep(500); for (let i = 1; i <= t.length; i++) { line.textContent = t.slice(0, i); if (i % 2) sfx('letter', .9 + Math.random() * .2); await sleep(45); } await sleep(700); };
   await sleep(900); sfx('poof'); const g = glennAt(.5, .98, { pose: 'idle', face: 'wide' }); await sleep(600);
-  await say(g, '...', ['Only one person ever typed that.', { pose: 'hold', face: 'wide' }], ['Dwayne?', { face: 'worry' }]);
+  await say(g, '...', ...(S.hi ? [['Two people ever typed that. One of them kept this computer on.', { pose: 'hold', face: 'wide' }], ['So you’d be the other one.', { face: 'side' }]] : [['Only one person ever typed that.', { pose: 'hold', face: 'wide' }]]), ['Dwayne?', { face: 'worry' }]);
   await type('i teach math now'); await say(g, ['You always did go to math.', { pose: 'hips', face: 'happy' }], ['Look at you. You’ve got a TIE.', { pose: 'point', face: 'happy' }]);
   await type('i asked for room 12'); await say(g, ['...', { pose: 'hold', face: 'down' }], ['Do you ever hear from Priya?', { face: 'side' }]);
   await type('shes a lawyer. she says because all day'); await say(g, ['“She’s” has an apostrophe.', { pose: 'hips', face: 'side' }], ['ALL DAY?', { pose: 'dance', face: 'happy' }]);
