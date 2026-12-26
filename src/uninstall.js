@@ -1,6 +1,6 @@
 // Part one: the wizard, the drawing of a progress bar, and three very bad hiding places.
 import { $, h, S, UW, sleep, once, win, box, say, hint, hush, write, icon, icons, addIcon, dropIcon, clock, clearWins, phone } from './os.js';
-import { makeGlenn } from './glenn.js'; import { sfx, play } from './audio.js'; import { litter } from './junk.js'; import { saw } from './letter.js';
+import { makeGlenn } from './glenn.js'; import { sfx, play } from './audio.js'; import { litter } from './junk.js'; import { saw } from './letter.js'; import { clip } from './clip.js';
 
 // Glenn, loose on the desktop.
 export const G = { el: null };
@@ -8,7 +8,9 @@ export function glennAt(fx, fy, g = {}, scale = phone() ? 1 : 2) { G.el?.remove(
 export async function runOff(line) { const c = G.el; if (!c) return; Object.assign(c.g, { pose: 'panic', face: 'wide' }); if (line) hint(c, line, 0, 1300); c.classList.add('run'); sfx('slide'); await sleep(40); c.style.left = innerWidth + 40 + 'px'; await sleep(1150); c.remove(); G.el = null; hush(); }
 
 const ORDER = ['Remove Spell Castle', 'Empty the Recycle Bin', 'Shut it down'];
-export function order(done = S.done || 0) {
+/** Carol's list. It comes with a paperclip. */
+export function order(done = S.done || 0) { const r = list(done); clip($('#over').lastChild, done); return r.then(x => { hush(); return x; }); }
+function list(done) {
   S.done = done; if (S.end === 'kept') return box('Work Order 0614', 'Room 12, Computer 9\n\n☑ Remove Spell Castle\n☑ Put it back\n' + (done > 2 ? '☑' : '☐') + ' Leave it on\n\nThe truck comes at 3:00. It can have the other ones.\n\nCarol, District IT', 'note');
   return box('Work Order 0614', `Room 12, Computer 9\n\n${ORDER.map((o, i) => `${i < done ? '☑' : '☐'} ${o}`).join('\n')}\n\nThe truck comes at 3:00. It’s only old software.\n\nCarol, District IT`, 'note');
 }
