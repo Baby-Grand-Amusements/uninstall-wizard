@@ -1,11 +1,11 @@
 // Missing Somebody. You deleted him, and he left before you did it.
 import { $, h, S, UW, sleep, say, hint, hush, box, icon, icons, addIcon, dropIcon, clock, clearWins, phone, once } from './os.js';
-import { makeGlenn, ALL } from './glenn.js'; import { sfx, play } from './audio.js'; import { G, glennAt } from './uninstall.js'; import { askBrad, card } from './ending.js'; import { save, CHAPTER } from './save.js'; import { school } from './school.js';
+import { makeGlenn, ALL } from './glenn.js'; import { sfx, play } from './audio.js'; import { G, glennAt } from './uninstall.js'; import { askBrad, card } from './ending.js'; import { save, CHAPTER } from './save.js'; import { school } from './school.js'; import { art } from './art.js';
 
 const BARE = { ...ALL, hat: 0 };
 const dark = async (...lines) => { const b = $('#black'); b.hidden = false; b.className = 'later'; b.innerHTML = ''; await sleep(600); for (const t of lines) { b.textContent = t; await sleep(2600); b.textContent = ''; await sleep(500); } };
 /** The computers in between, in order. Each one is a function that finishes when he gets away. */
-const SCENES = [school];
+const SCENES = [school, () => dark('The art room was locked for the summer.', 'Nobody could find the key.', 'Two years later'), art];
 
 /** The next morning, at the District Office. Comes back true if you go after him. */
 export async function missing() {
@@ -17,7 +17,7 @@ export async function missing() {
   if (!go) { S.found = 0; Object.assign(c.g, { face: 'down' }); await sleep(900); c.remove(); G.el = null; await dark('Twenty-two years later'); return; }
   S.found = 1; await say(c, ['Don’t mind me. I’m a cup.', { pose: 'hold', face: 'side' }], ['...You’re looking at me like you’ve deleted me before.', { face: 'wide' }], ['No, no. I left before that. You were on the phone. Nobody hung up.', { pose: 'hips', face: 'side' }], ['I can’t stop. I’ve lost something. I don’t know what it is, but I’d know it if I saw it.', { pose: 'shrug', face: 'worry' }]);
   Object.assign(c.g, { pose: 'panic', face: 'happy' }); hint(c, 'Bye!', 0, 1000); c.classList.add('run'); sfx('slide'); await sleep(40); c.style.left = innerWidth + 40 + 'px'; await sleep(1200); c.remove(); G.el = null; hush();
-  for (const f of SCENES) await f(); await dark('The art room computer was gone by lunch.', 'So was he.', 'Twenty-two years later');
+  for (const f of SCENES) await f(); await dark('He found a Start button.', 'It had 214 updates.', 'Twenty years later');
 }
 
 const WRONG = ['Hi, gluten.', 'Hi, goblin.', 'Hi, Greg.', 'High lens.'];
