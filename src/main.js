@@ -1,7 +1,7 @@
 import { $, h, S, UW, sleep, once, box } from './os.js'; import { sfx } from './audio.js';
-import { askNicely, progress, hide, desktop } from './uninstall.js'; import { castle, popups, crash } from './fights.js'; import { support, dialup } from './friends.js'; import { programs } from './junk.js'; import { properly, bin, shutdown, later } from './ending.js'; import { save } from './save.js'; import './hi.js';
+import { askNicely, progress, hide, desktop } from './uninstall.js'; import { castle, popups, crash } from './fights.js'; import { support, dialup } from './friends.js'; import { programs, JUNK } from './junk.js'; import { properly, bin, shutdown, later } from './ending.js'; import { save } from './save.js'; import './hi.js';
 
-$('#start').addEventListener('click', () => { const m = $('#menu'); m.hidden = !m.hidden; m.innerHTML = '<button>Programs (18)</button><button disabled>Settings (no)</button><button>Shut Down...</button>'; m.firstChild.onclick = () => { m.hidden = true; programs(); }; m.lastChild.onclick = () => { m.hidden = true; UW.goOff ? UW.goOff() : box('Shut Down', 'You still have a work order.', 'pc'); }; });
+$('#start').addEventListener('click', () => { const m = $('#menu'); m.hidden = !m.hidden; m.innerHTML = '<button>Programs (' + JUNK.length + ')</button><button disabled>Settings (no)</button><button>Shut Down...</button>'; m.firstChild.onclick = () => { m.hidden = true; programs(); }; m.lastChild.onclick = () => { m.hidden = true; UW.goOff ? UW.goOff() : box('Shut Down', 'You still have a work order.', 'pc'); }; });
 addEventListener('pointerdown', e => { if (!e.target.closest('#menu, #start')) $('#menu').hidden = true; });
 
 /** What the wizard check finds, depending on how you left him last time. */

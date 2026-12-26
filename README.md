@@ -46,6 +46,7 @@ Plain JavaScript modules, with no game engine, no framework and no build step wh
 | `src/letter.js` | The rules and words for the hidden ending. More spoilers. |
 | `src/save.js` | What the game remembers between visits |
 | `src/junk.js` | Everything else on the desktop |
+| `src/desk.js`, `src/gum.js` | A game about gum, and the rules for it |
 | `src/hi.js` | Glenn, when somebody says hi |
 | `src/clip.js` | A paperclip |
 | `src/glenn.js` | Draws Glenn, one part at a time. Any part can be missing. |
