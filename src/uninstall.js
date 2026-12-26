@@ -8,7 +8,10 @@ export function glennAt(fx, fy, g = {}, scale = phone() ? 1 : 2) { G.el?.remove(
 export async function runOff(line) { const c = G.el; if (!c) return; Object.assign(c.g, { pose: 'panic', face: 'wide' }); if (line) hint(c, line, 0, 1300); c.classList.add('run'); sfx('slide'); await sleep(40); c.style.left = innerWidth + 40 + 'px'; await sleep(1150); c.remove(); G.el = null; hush(); }
 
 const ORDER = ['Remove Spell Castle', 'Empty the Recycle Bin', 'Shut it down'];
-export function order(done = S.done || 0) { S.done = done; return box('Work Order 0614', `Room 12, Computer 9\n\n${ORDER.map((o, i) => `${i < done ? '☑' : '☐'} ${o}`).join('\n')}\n\nThe truck comes at 3:00. It’s only old software.\n\nCarol, District IT`, 'note'); }
+export function order(done = S.done || 0) {
+  S.done = done; if (S.end === 'kept') return box('Work Order 0614', 'Room 12, Computer 9\n\n☑ Remove Spell Castle\n☑ Put it back\n' + (done > 2 ? '☑' : '☐') + ' Leave it on\n\nThe truck comes at 3:00. It can have the other ones.\n\nCarol, District IT', 'note');
+  return box('Work Order 0614', `Room 12, Computer 9\n\n${ORDER.map((o, i) => `${i < done ? '☑' : '☐'} ${o}`).join('\n')}\n\nThe truck comes at 3:00. It’s only old software.\n\nCarol, District IT`, 'note');
+}
 
 export function desktop() {
   $('#black').hidden = true; clock('2:14 PM'); litter();
