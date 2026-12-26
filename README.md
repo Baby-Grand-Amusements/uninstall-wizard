@@ -50,6 +50,7 @@ Plain JavaScript modules, with no game engine, no framework and no build step wh
 | `src/office.js`, `src/book.js` | The printer, the encyclopedia and what’s written in it |
 | `src/hi.js` | Glenn, when somebody says hi |
 | `src/missing.js` | Missing Somebody, a chapter that isn't finished. Add `?missing` to the address to play what there is. |
+| `src/school.js`, `src/net.js` | The school network, and which words he can't walk past |
 | `src/clip.js` | A paperclip |
 | `src/glenn.js` | Draws Glenn, one part at a time. Any part can be missing. |
 | `src/os.js` | Windows, icons and speech balloons |
