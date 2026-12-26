@@ -1,0 +1,23 @@
+{
+  "name": "uninstall-wizard",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "You have one job: remove Spell Castle. The uninstall wizard is an actual wizard, and he would rather you didn't.",
+  "license": "MIT",
+  "homepage": "https://dills122.github.io/uninstall-wizard/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dills122/uninstall-wizard.git"
+  },
+  "engines": {
+    "node": ">=20.11"
+  },
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "dev": "node tools/build.mjs --serve"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}
