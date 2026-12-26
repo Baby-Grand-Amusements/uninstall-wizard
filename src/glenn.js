@@ -38,6 +38,7 @@ const HANDS = {
 const WEAR = {
   cup: (add, X, y) => { add(poly([X - 11, y + 2], [X - 7, y - 18], [X + 7, y - 18], [X + 11, y + 2]), '#fdfbf2', '#d9d3c2', poly([X + 4, y + 3], [X + 3, y - 19], [X + 12, y - 19], [X + 14, y + 3])); add(poly([X - 9.5, y - 4], [X - 8.3, y - 10], [X + 8.3, y - 10], [X + 9.5, y - 4]), '#d8344a', null, null, false); add(el(X, y + 2, 13, 2.4), '#fdfbf2'); },
   folder: (add, X, y) => { add(poly([X - 17, y + 4], [X - 17, y - 17], [X - 15, y - 20], [X - 6, y - 20], [X - 4, y - 17], [X + 17, y - 17], [X + 17, y + 4]), '#9ed3f5', '#6fb3e0', g => g.fillRect(X - 20, y - 3, 40, 10)); add(poly([X - 17, y + 4], [X - 13, y - 11], [X + 20, y - 11], [X + 17, y + 4]), '#c4e6fb', null, null); },
+  badge: (add, X, y, f) => { add(el(X, y - 9 - f, 13), '#ff8a1f', '#d9640a', g => g.fillRect(X - 14, y - 4, 30, 12)); add(all(line(3.4, [X, y - 3 - f], [X, y - 14 - f]), line(3.4, [X - 5, y - 10 - f], [X, y - 15.5 - f]), line(3.4, [X + 5, y - 10 - f], [X, y - 15.5 - f])), '#ffffff', null, null, false); },
   wait: (add, X, y, f) => { for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4, on = (i + f * 4) % 8; add(el(X + Math.cos(a) * 9, y - 12 + Math.sin(a) * 9, 2.4), ['#4b35a0', '#6b57b8', '#8b7ccb', '#aba0dc', '#c4bce8', '#d6d0f0', '#e2def5', '#ece9f9'][on], null, null, false); } },
 };
 /** s: { pose, face, f (0/1), blink, talk, parts } */
