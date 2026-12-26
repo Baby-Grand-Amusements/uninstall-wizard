@@ -8,7 +8,7 @@
 
 <p align="center"><a href="https://dills122.github.io/uninstall-wizard/"><b>Play it in your browser</b></a></p>
 
-A short comedy game that happens inside an old school computer. The wizard's name is Glenn, he has lived there for seven years, and he has some ideas about how to stay. There are two endings. It runs in any modern browser, on desktop or phone.
+A short comedy game that happens inside an old school computer. The wizard's name is Glenn, he has lived there for seven years, and he has some ideas about how to stay. There are three endings, and one of them is hidden. It runs in any modern browser, on desktop or phone.
 
 | | |
 | --- | --- |
@@ -19,7 +19,7 @@ A short comedy game that happens inside an old school computer. The wizard's nam
 
 ## Play
 
-**[Play online](https://dills122.github.io/uninstall-wizard/)**, nothing to install. There is no saving, so play it in one go. All you need is a mouse or a finger. Turn the sound on if you can.
+**[Play online](https://dills122.github.io/uninstall-wizard/)**, nothing to install. It can’t be saved partway, so play it in one go. It does remember which endings you’ve found, and lets you go back to the last big choice. All you need is a mouse or a finger. Turn the sound on if you can.
 
 To run it yourself, you need [Node.js](https://nodejs.org) 20.11 or newer.
 
@@ -30,7 +30,7 @@ npm run dev
 
 Then open http://localhost:5191. To jump to a scene, add `?at=` and one of `ask`, `hide`, `castle`, `support`, `popups`, `dialup`, `crash`, `properly` or `bin` to the address.
 
-To get the whole game as one HTML file you can double-click or send to a friend, run `npm run build` and open `dist/uninstall-wizard.html`.
+To get the whole game as one HTML file you can double-click or send to a friend, run `npm run build` and open `dist/uninstall-wizard.html`. `npm test` checks the rules of the hidden ending and the save data.
 
 ## How it is made
 
@@ -42,6 +42,9 @@ Plain JavaScript modules, with no game engine, no framework and no build step wh
 | `src/fights.js` | Spell Castle, the pop-ups and the crash |
 | `src/friends.js` | The two phone calls |
 | `src/ending.js` | The goodbye, the floppy and what happens later |
+| `src/keep.js` | The hidden ending. Spoilers inside. |
+| `src/letter.js` | The rules and words for the hidden ending. More spoilers. |
+| `src/save.js` | What the game remembers between visits |
 | `src/junk.js` | Everything else on the desktop |
 | `src/glenn.js` | Draws Glenn, one part at a time. Any part can be missing. |
 | `src/os.js` | Windows, icons and speech balloons |

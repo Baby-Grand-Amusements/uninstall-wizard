@@ -1,6 +1,6 @@
 // Seven years of other people's stuff. None of it matters. Most of it works.
 import { $, h, S, UW, win, box, hint, icon, phone } from './os.js';
-import { makeGlenn, diane, W as GW, H as GH } from './glenn.js'; import { sfx, play, playing } from './audio.js';
+import { makeGlenn, diane, W as GW, H as GH } from './glenn.js'; import { sfx, play, playing } from './audio.js'; import { saw } from './letter.js';
 
 const opened = S.toys = new Set(), windows = {};
 /** Open a window, or bring it forward if it's already open. */
@@ -74,7 +74,7 @@ function paint(W) {
   const at = e => { const b = c.getBoundingClientRect(); return [(e.clientX - b.left) / b.width * 160 | 0, (e.clientY - b.top) / b.height * 104 | 0]; };
   c.onpointerdown = e => { e.preventDefault(); try { c.setPointerCapture(e.pointerId); } catch {} last = at(e); dab(...last); }; c.onpointermove = e => { if (!last) return; const p = at(e); stroke(col, 3, last, p); last = p; }; c.onpointerup = c.onpointercancel = () => { last = null; };
   COL.forEach((f, i) => { const b = h('button', i ? '' : 'on'); b.style.background = f; b.setAttribute('aria-label', ['Black', 'Red', 'Orange', 'Yellow', 'Green', 'Blue', 'Purple', 'Skin', 'White'][i]); b.onclick = () => { col = f; for (const o of pots.children) o.classList.toggle('on', o === b); }; pots.append(b); });
-  const op = h('button', '', 'Open Glenn’s'), cl = h('button', '', 'New'); op.onclick = () => { const [t, s, f] = PICS[n = (n + 1) % PICS.length]; clear(); f(); W.name.textContent = t + ' - Paint'; note.textContent = s; }; cl.onclick = () => { clear(); W.name.textContent = 'untitled - Paint'; note.textContent = 'A blank page. Terrifying.'; }; W.foot.append(op, cl); clear();
+  const op = h('button', '', 'Open Glenn’s'), cl = h('button', '', 'New'); op.onclick = () => { const [t, s, f] = PICS[n = (n + 1) % PICS.length]; clear(); f(); saw(t); W.name.textContent = t + ' - Paint'; note.textContent = s; }; cl.onclick = () => { clear(); W.name.textContent = 'untitled - Paint'; note.textContent = 'A blank page. Terrifying.'; }; W.foot.append(op, cl); clear();
 }
 
 // ---- The rest of the programs.
@@ -83,14 +83,19 @@ const MAIL = [
   ['Got it working!', 'Sep 1997', 'Stayed until nine putting Spell Castle on Computer 9. The little wizard waved at me. I waved back. Nobody saw. Carol'], ['Two seperate invoices', 'Nov 1998', 'Please send two seperate invoices, as they are for two seperate things. Carol'],
   ['Can we keep ONE?', 'May 2004', 'I know they’re all going. But Room 12’s still runs, and the kids like the wizard. It wouldn’t cost anything. Carol'], ['Re: Can we keep ONE?', 'May 2004', 'No.'], ['FWD: FWD: LUCKY GNOME!!!', 'Jan 2003', 'Send this gnome to 10 coworkers or your printer will jam FOREVER. (It was already jammed. I sent it anyway. Carol)'],
 ];
-const AWAY = { ask: 'Away: At work! Somebody finally logged in!!', progress: 'Busy: holding something heavy', hide: 'Offline. Definitely offline. Keep scrolling.', popups: 'Away: calling my friends', dialup: 'Away: moving out', properly: 'Away: for good, probably', bin: 'Away: in the bin. It’s okay.', shutdown: S.end === 'gone' ? 'Offline' : 'Away: in somebody’s pocket' };
+const AWAY = { ask: 'Away: At work! Somebody finally logged in!!', progress: 'Busy: holding something heavy', hide: 'Offline. Definitely offline. Keep scrolling.', popups: 'Away: calling my friends', dialup: 'Away: moving out', properly: 'Away: for good, probably', bin: 'Away: in the bin. It’s okay.' };
+const GOING = { gone: 'Offline', saved: 'Away: in somebody’s pocket', kept: 'Online! ONLINE!!' };
 const TUNES = [['SPELL_CASTLE_theme_REAL.mp3', '3.1 MB', 'theme'], ['sneaky_song(1)(1).mp3', '2.8 MB', 'hide'], ['POPUP_dance_remix_LOUD.mp3', '4.4 MB', 'ads'], ['old_man_humming.wav', '9.9 MB', 'hum'], ['sad_one_DONT_OPEN.mp3', '2.2 MB', 'sad'], ['on_hold_forever.mp3', '61 MB', 'hold'], ['free_ringtone.mp3.exe', '6 KB', '']];
 const papers = {
   teal: () => '', clouds: () => { const c = document.createElement('canvas'); c.width = 128; c.height = 96; const g = c.getContext('2d'); g.fillStyle = '#5f9fd8'; g.fillRect(0, 0, 128, 96); for (const [x, y, k] of [[30, 26, 1], [96, 66, 1.2], [70, 14, .6], [18, 78, .7]]) for (const [f, dy] of [['#c3dcf2', 3], ['#ffffff', 0]]) { g.fillStyle = f; for (const [a, b, w, hh] of [[-16, 0, 32, 8], [-9, -6, 16, 8], [2, -4, 11, 6]]) g.fillRect(Math.round(x + a * k), Math.round(y + b * k + dy), Math.round(w * k), Math.round(hh * k)); } return `url(${c.toDataURL()}) 0 0/384px`; },
   diane: () => { const c = document.createElement('canvas'); c.width = c.height = 112; const g = c.getContext('2d'); g.fillStyle = '#e98ab0'; g.fillRect(0, 0, 112, 112); g.drawImage(dragonPic(), 14, 4); return `url(${c.toDataURL()})`; }, principal: () => 'repeating-linear-gradient(45deg, #b8860b 0 22px, #7a2338 22px 44px)',
 };
+/** Somebody could write back to that last one. UW.reply says when. */
+function mail(W) {
+  lister(W, 'mail', MAIL, 'Somebody forgot to log out.', name => { saw(name); W.foot.replaceChildren(); if (UW.reply && name === 'Re: Can we keep ONE?') { const b = h('button', '', 'Reply'); b.onclick = () => UW.reply?.(); W.foot.append(b); } });
+}
 function buddies(W) {
-  lister(W, 'buddy', [['GlennTheWizard412', 'now', AWAY[UW.act] || AWAY.ask], ['xX_dragongrl_Xx', '3:12 PM', 'Away: brb dinner (she’s been at dinner since 2002)'], ['TylerRulez88', 'idle', 'Away: if u can read this ur NOSY'], ['Mrs_Alvarez_Rm12', 'idle', 'Away: Please do not message me during math, Tyler.'], ['Diane', 'online', 'rawr'], ['PRINTER_2', 'online', 'help']], '1 buddy is online. It’s the printer.');
+  lister(W, 'buddy', [['GlennTheWizard412', 'now', (UW.act === 'shutdown' ? GOING[S.end] : AWAY[UW.act]) || AWAY.ask], ['xX_dragongrl_Xx', '3:12 PM', 'Away: brb dinner (she’s been at dinner since 2002)'], ['TylerRulez88', 'idle', 'Away: if u can read this ur NOSY'], ['Mrs_Alvarez_Rm12', 'idle', 'Away: Please do not message me during math, Tyler.'], ['Diane', 'online', 'rawr'], ['PRINTER_2', 'online', 'help']], '1 buddy is online. It’s the printer.');
 }
 function tunes(W) {
   const was = playing(); lister(W, 'music', TUNES.map(([a, b]) => [a, b, `Now playing: ${a}`]), '3 people are sharing. All of them are you.', name => { const s = TUNES.find(t => t[0] === name)[2]; if (s) { play(s); return; } sfx('error'); $('.peek', W.body).textContent = 'That was a virus. It’s all right, the other viruses ate it.'; });
@@ -109,7 +114,7 @@ function saver() {
 }
 function page(W) {
   W.body.classList.add('site'); W.body.innerHTML = '<div class="crawl"><span>*** WELCOME TO TYLERS PAGE *** IT IS AWSOME *** NO GIRLS (except my sister she helped) ***</span></div><h3>UNDER CONSTRUCTION!!!</h3><div class="pic"></div><p class="load"></p><p>My top 3 things: 1. dragons 2. bread 3. recess</p><p>You are visitor number <b>000043</b></p><button>Read my guestbook</button><div class="guests" hidden><p><b>GlennTheWizard412:</b> Great page. “Awesome” has an E in it. 9/10.</p><p><b>tylers mom:</b> Very proud of you. Bed in ten minutes.</p><p><b>TylerRulez88:</b> hi me</p></div>';
-  const pic = $('.pic', W.body), load = $('.load', W.body); pic.append(dragonPic()); let p = 0; const go = setInterval(() => { if (!W.el.isConnected) return clearInterval(go); p = Math.min(100, p + 2); pic.firstChild.style.clipPath = `inset(0 0 ${100 - p}% 0)`; load.textContent = p < 100 ? `Loading picture... ${p}%` : 'dragon.gif (NOT MINE DONT SUE)'; if (p === 100) clearInterval(go); }, 420); $('button', W.body).onclick = e => { e.target.nextSibling.hidden = false; e.target.remove(); };
+  const pic = $('.pic', W.body), load = $('.load', W.body); pic.append(dragonPic()); let p = 0; const go = setInterval(() => { if (!W.el.isConnected) return clearInterval(go); p = Math.min(100, p + 2); pic.firstChild.style.clipPath = `inset(0 0 ${100 - p}% 0)`; load.textContent = p < 100 ? `Loading picture... ${p}%` : 'dragon.gif (NOT MINE DONT SUE)'; if (p === 100) clearInterval(go); }, 420); $('button', W.body).onclick = e => { saw('guestbook'); e.target.nextSibling.hidden = false; e.target.remove(); };
 }
 function display(W) {
   W.body.innerHTML = '<p>Wallpaper</p>'; for (const [k, n] of [['teal', 'Plain (sensible)'], ['clouds', 'Clouds'], ['diane', 'Diane, repeated'], ['principal', 'Principal’s Choice']]) { const b = h('button', 'opt' + ((S.paper || 'teal') === k ? ' on' : ''), n); b.onclick = () => { S.paper = k; $('#screen').style.background = papers[k](); $('#screen').classList.toggle('papered', k !== 'teal'); for (const o of W.body.querySelectorAll('.opt')) o.classList.toggle('on', o === b); sfx('letter'); }; W.body.append(b); }
@@ -120,7 +125,7 @@ let fish = 0; const FISH = ['asdf jkl;', 'asdf jkl;\n\nThe fish would like you t
 /** [id, label, picture, what happens]. The first ones are the best ones, since a small phone only has room for ten or so. */
 export const JUNK = [
   ['cards', 'Solitaire', 'cards', () => one('cards', { title: 'Solitaire', art: 'cards', w: 430 }, solitaire)], ['paint', 'Paint', 'paint', () => one('paint', { title: 'untitled - Paint', art: 'paint', w: 420 }, paint)],
-  ['mail', 'Carol’s Mail', 'mail', () => one('mail', { title: 'Mail: carol@district', art: 'mail', w: 500 }, W => lister(W, 'mail', MAIL, 'Somebody forgot to log out.'))], ['tunes', 'TuneBandit', 'music', () => one('tunes', { title: 'TuneBandit', art: 'music', w: 460 }, tunes)],
+  ['mail', 'Carol’s Mail', 'mail', () => one('mail', { title: 'Mail: carol@district', art: 'mail', w: 500 }, mail)], ['tunes', 'TuneBandit', 'music', () => one('tunes', { title: 'TuneBandit', art: 'music', w: 460 }, tunes)],
   ['web', 'The Internet', 'web', () => one('web', { title: 'TYLERS PAGE', art: 'web', w: 420 }, page)], ['mines', 'Dragon Sweeper', 'dragon', () => one('mines', { title: 'Dragon Sweeper', art: 'dragon', w: 340 }, sweeper)],
   ['buddy', 'BuddyTalk', 'buddy', () => one('buddy', { title: 'BuddyTalk', art: 'buddy', w: 420 }, buddies)], ['saver', 'Screen Saver', 'saver', saver], ['secret', 'MARCUS_<wbr>SECRET.TXT', 'doc', () => box('MARCUS_SECRET.TXT', 'butt butt butt butt butt butt butt butt butt butt butt butt butt\n\n(It goes on like this for some time.)', 'doc')],
   ['fish', 'Type Reef', 'fish', () => box('Type Reef', FISH[fish++ % 3], 'fish')], ['paper', 'Display', 'paper', () => one('paper', { title: 'Display', art: 'paper', w: 300 }, display)], ['tidy', 'Disk Tidy', 'blocks', () => one('tidy', { title: 'Disk Tidy', art: 'blocks', w: 360 }, tidy)],
@@ -129,7 +134,8 @@ export const JUNK = [
   ['guard', 'VirusGuard ’01', 'shield', () => box('VirusGuard ’01', 'Your protection ran out 1,096 days ago.\n\nThreats found: 1\nName: Glenn\nThreat level: “aw”', 'shield')], ['short', 'Shortcut to Shortcut', 'short', () => box('Shortcut to Shortcut', 'This shortcut points to “Shortcut to Shortcut to Shortcut.”\n\nThat one points back here.', 'short')],
 ];
 const NOTICE = ['Oh, sure. Open that. I’ll just stand here.', 'I’m being uninstalled and you’re playing with the icons.', 'Take as long as you like. Really. Hours.', 'That one’s good, actually.'];
-function use(id, fn) { opened.add(id); fn(); const g = $('.wiz .glenn'); if (g && g.style.visibility !== 'hidden' && UW.act !== 'support') hint(g, NOTICE[(S.nosy = (S.nosy ?? -1) + 1) % 4], 0, 3200); }
+const LOOKING = ['Good idea. Have a look around. I’ll hold the letter.', 'Anything in there?', 'He won’t care about that. Will he?', 'I’d put that in. I’d put everything in.'];
+function use(id, fn) { opened.add(id); saw(id); fn(); const g = $('.wiz .glenn'); if (g && g.style.visibility !== 'hidden' && UW.act !== 'support') hint(g, (UW.act === 'bin' ? LOOKING : NOTICE)[(S.nosy = (S.nosy ?? -1) + 1) % 4], 0, 3200); }
 const button = ([id, label, art, fn]) => { const b = h('button', 'icon'); b.dataset.id = id; b.append(icon(art, 48), h('span', '', label)); b.onclick = () => use(id, fn); return b; };
 export const litter = () => $('#junk').replaceChildren(...JUNK.map(button));
 export const programs = () => one('programs', { title: 'Programs', art: 'folder', w: phone() ? 360 : 520, body: '<div class="bins scroll"></div>' }, W => $('.bins', W.body).append(...JUNK.map(button)));

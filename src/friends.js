@@ -1,6 +1,6 @@
 // Part two and a half: Glenn makes two phone calls. The first gets him Brad. The second gets him Carol's mother.
 import { $, h, S, UW, sleep, win, box, say, hint, hush, icon, icons, clock, clearWins, phone } from './os.js';
-import { makeGlenn, pen, el, poly, all, line, W as GW, H as GH } from './glenn.js'; import { sfx, play } from './audio.js'; import { G, glennAt, runOff, wizard, page } from './uninstall.js';
+import { makeGlenn, pen, el, poly, all, line, W as GW, H as GH } from './glenn.js'; import { sfx, play } from './audio.js'; import { G, glennAt, runOff, wizard, page } from './uninstall.js'; import { saw } from './letter.js';
 
 /** Brad is a brass paper fastener with a headset. */
 function bradPix({ f, talk, blink, face }) {
@@ -80,7 +80,7 @@ export async function dialup() {
   };
   while (hits < 3) { await run(); hits++; st.textContent = hits < 3 ? `That’s ${hits} down. He’s climbing back up.` : 'Connection lost.'; await sleep(700); }
   UW.line = null; b.remove(); play(null); x = 50; y = 0; Object.assign(g.g, { pose: 'sad', face: 'shut' }); set(); const p = icon('phone', 48); ear.replaceChildren(p); p.pitch = 1.35; await sleep(500);
-  await say(p, 'Hello, dear. Is this the school? Is Carol there? It’s her mother.'); await say(g, ['Carol’s got a MOTHER?', { pose: 'idle', face: 'wide' }]); await say(p, 'Is that the wizard? Oh, she put you on there herself, you know. Stayed late the whole week.', 'She said the kids were going to love you.'); await say(g, ['...', { pose: 'hold', face: 'down' }], ['She never said.', { face: 'sad' }]);
+  await say(p, 'Hello, dear. Is this the school? Is Carol there? It’s her mother.'); await say(g, ['Carol’s got a MOTHER?', { pose: 'idle', face: 'wide' }]); await say(p, 'Is that the wizard? Oh, she put you on there herself, you know. Stayed late the whole week.', 'She said the kids were going to love you.'); saw('mom'); await say(g, ['...', { pose: 'hold', face: 'down' }], ['She never said.', { face: 'sad' }]);
   await say(p, 'Well, tell her she left her lunch here. Bye-bye, dear.'); sfx('chunk'); ear.textContent = 'The phone is on the hook.'; play('sad'); await sleep(900); await say(g, ['Seven years I’ve been mad at Carol. I had a whole speech.', { face: 'down' }], ['No. No! You don’t get to be nice at me. I’ve still got one trick left.', { pose: 'hips', face: 'mad' }], ['Oh no! What’s that behind you!', { pose: 'point', face: 'wide' }]); W.close();
 }
 addEventListener('click', e => { if (UW.brad && e.target.closest?.('#icons .icon, #junk .icon')) { e.stopPropagation(); UW.brad(); } }, true);
