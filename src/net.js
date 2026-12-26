@@ -12,7 +12,7 @@ export const ROOMS = [
 export const without = (word, i) => word.slice(0, i) + word.slice(i + 1);
 /** Some letters leave a real word behind, and he can't argue with a real word. */
 export const STILL = {
-  LEASE: 'Lease. That’s a word. Lease sign in. It’s about flats now, but it’s a word.',
+  LEASE: 'Lease. That’s a word. Lease sign in. It’s about apartments now, but it’s a word.',
   PEASE: 'Pease. That’s porridge. Very old word. I’m allowing it.',
   PLEAS: 'Pleas. People begging to sign in. It’s sad, but it’s spelled right.',
   HAND: 'Wash your HAND. It’s a word. It’s half a job, but it’s a word.',

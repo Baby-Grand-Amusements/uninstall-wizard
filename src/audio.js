@@ -11,6 +11,8 @@ const SONGS = {
   ads: { bpm: 184, bar: 4, lead: 'pulse', hat: 1, chords: 'Am G F E Am G F E', mel: 'A5:.5 A5:.5 E5:.5 A5:.5 C6 A5 G5:.5 G5:.5 D5:.5 G5:.5 B5 G5 F5:.5 F5:.5 C5:.5 F5:.5 A5 F5 E5:.5 F5:.5 E5:.5 D5:.5 E5 G#5 A5:.5 C6:.5 B5:.5 A5:.5 E5 A5 G5:.5 B5:.5 A5:.5 G5:.5 D5 G5 F5:.5 A5:.5 G5:.5 F5:.5 C5 F5 E5:.5 G#5:.5 B5:.5 G#5:.5 E5:2' },
   hold: { bpm: 112, bar: 4, lead: 'bell', chords: 'C Am Dm G C Am F G', mel: 'E5 G5:.5 E5:1.5 C5 r:.5 D5:.5 C5 A4:1.5 r:.5 F5 A5:.5 F5:1.5 D5 r:.5 E5:.5 D5 B4:1.5 r:.5 E5:.5 E5:.5 G5 E5:1.5 r:.5 C5 D5:.5 E5:1.5 A4 F5 E5:.5 D5:1.5 C5 B4 D5 G4:2' },
   sad: { bpm: 66, bar: 3, lead: 'bell', chords: 'F C Dm Am F G C C', mel: 'A4 C5 E5 D5:1.5 C5:.5 G4 F4 A4 D5 C5:3 A4 C5 F5 E5:1.5 D5:.5 B4 C5:3 r:3' },
+  round: { bpm: 84, bar: 4, lead: 'bell', chords: 'C Em F G C Am F G', mel: 'G5:1.5 E5:.5 C5 r B4 E5 G5:2 A5:1.5 G5:.5 F5 r D5 G5 B4:2 E5:1.5 G5:.5 C6 r A5 E5 C5:2 F5:1.5 A5:.5 G5 F5 D5:2 r:2' },
+  lobby: { bpm: 104, bar: 4, lead: 'pluck', hat: 1, chords: 'Dm G C Am Dm G C C', mel: 'F5 r:.5 A5:.5 F5 D5 D5:.5 F5:1.5 B4 r E5 r:.5 G5:.5 E5 C5 C5:.5 E5:1.5 A4 r F5:.5 F5:.5 A5 F5:.5 D5:1.5 B4:.5 D5:.5 F5 D5 r E5:.5 G5:.5 E5 D5 C5 G4:.5 C5:1.5 r:2' },
 };
 for (const s of Object.values(SONGS)) {
   const ev = []; let t = 0;

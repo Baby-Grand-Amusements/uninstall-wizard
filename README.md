@@ -44,7 +44,7 @@ Plain JavaScript modules, with no game engine, no framework and no build step wh
 | `src/ending.js` | The goodbye, the floppy and what happens later |
 | `src/keep.js` | The hidden ending. Spoilers inside. |
 | `src/letter.js` | The rules and words for the hidden ending. More spoilers. |
-| `src/save.js` | What the game remembers between visits |
+| `src/save.js` | What the game remembers between visits, including how far you got in the chapter |
 | `src/junk.js` | Everything else on the desktop |
 | `src/desk.js`, `src/gum.js` | A game about gum, and the rules for it |
 | `src/office.js`, `src/book.js` | The printer, the encyclopedia and what’s written in it |
