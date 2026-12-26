@@ -15,7 +15,8 @@
   },
   "scripts": {
     "build": "node tools/build.mjs",
-    "dev": "node tools/build.mjs --serve"
+    "dev": "node tools/build.mjs --serve",
+    "test": "node --test"
   },
   "devDependencies": {
     "esbuild": "^0.28.2"
