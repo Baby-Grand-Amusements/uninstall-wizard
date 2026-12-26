@@ -1,5 +1,5 @@
 import { $, h, S, UW, sleep, once, box } from './os.js'; import { sfx } from './audio.js';
-import { askNicely, progress, hide, desktop } from './uninstall.js'; import { castle, popups, crash } from './fights.js'; import { support, dialup } from './friends.js'; import { programs } from './junk.js'; import { properly, bin, shutdown, later } from './ending.js'; import { save } from './save.js';
+import { askNicely, progress, hide, desktop } from './uninstall.js'; import { castle, popups, crash } from './fights.js'; import { support, dialup } from './friends.js'; import { programs } from './junk.js'; import { properly, bin, shutdown, later } from './ending.js'; import { save } from './save.js'; import './hi.js';
 
 $('#start').addEventListener('click', () => { const m = $('#menu'); m.hidden = !m.hidden; m.innerHTML = '<button>Programs (18)</button><button disabled>Settings (no)</button><button>Shut Down...</button>'; m.firstChild.onclick = () => { m.hidden = true; programs(); }; m.lastChild.onclick = () => { m.hidden = true; UW.goOff ? UW.goOff() : box('Shut Down', 'You still have a work order.', 'pc'); }; });
 addEventListener('pointerdown', e => { if (!e.target.closest('#menu, #start')) $('#menu').hidden = true; });
@@ -12,6 +12,6 @@ async function boot() {
   sfx('boot'); await sleep(500);
 }
 /** Pick the day up where you last had to choose. */
-function resume() { const o = save.bin; if (o) { S.word = o.word; S.why = o.why; S.ads = +o.ads || 0; S.start = Date.now() - (+o.spent || 0); if (Array.isArray(o.toys)) o.toys.forEach(t => S.toys.add(t)); } S.done = 1; }
+function resume() { const o = save.bin; if (o) { S.word = o.word; S.why = o.why; S.ads = +o.ads || 0; S.hi = o.hi; S.start = Date.now() - (+o.spent || 0); if (Array.isArray(o.toys)) o.toys.forEach(t => S.toys.add(t)); } S.done = S.brad = 1; }
 const ACTS = { boot, ask: async () => { UW.W = await askNicely(); }, progress: () => progress(UW.W), hide, castle, support, popups, dialup, crash, properly, bin, shutdown, later };
 (async () => { await document.fonts.ready; const names = Object.keys(ACTS), at = new URLSearchParams(location.search).get('at'), i = Math.max(0, names.indexOf(at)); if (i > 1) desktop(); for (let k = i; k < names.length; k++) { const n = names[k]; if (n === 'bin' && !S.word) resume(); UW.act = n; if (await ACTS[n]() === 'bin') { desktop(); k = names.indexOf('bin') - 1; } } })();

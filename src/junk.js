@@ -1,7 +1,9 @@
 // Seven years of other people's stuff. None of it matters. Most of it works.
 import { $, h, S, UW, win, box, hint, icon, phone } from './os.js';
-import { makeGlenn, diane, W as GW, H as GH } from './glenn.js'; import { sfx, play, playing } from './audio.js'; import { saw } from './letter.js';
+import { makeGlenn, diane, W as GW, H as GH } from './glenn.js'; import { sfx, play, playing } from './audio.js'; import { saw } from './letter.js'; import { hi } from './hi.js';
 
+/** Glenn has left the computer, one way or the other. */
+const away = () => UW.act === 'shutdown' && S.end !== 'kept';
 const opened = S.toys = new Set(), windows = {};
 /** Open a window, or bring it forward if it's already open. */
 function one(id, opts, fill) {
@@ -24,11 +26,11 @@ function solitaire(W) {
   const red = c => c.s % 2, fits = (c, p) => { const t = p.at(-1); return t ? t.up && t.r === c.r + 1 && red(t) !== red(c) : c.r === 12; }, home = c => found[c.s].length === c.r;
   const KING = ['Oh! Hello. I’m working.', 'I’m all four kings. They only paid for one wizard.', 'Put me on the empty one. I like a corner.', 'The queens are also me. In a different hat.'];
   const deal = () => { const d = []; for (let s = 0; s < 4; s++) for (let r = 0; r < 13; r++) d.push({ s, r, up: false }); for (let i = 51; i; i--) { const j = Math.random() * (i + 1) | 0; [d[i], d[j]] = [d[j], d[i]]; } tab = Array.from({ length: 7 }, (_, i) => d.splice(0, i + 1)); tab.forEach(p => { p.at(-1).up = true; }); stock = d; waste = []; found = [[], [], [], []]; note.textContent = 'Click a card and it finds its own way.'; draw(); };
-  const face = (c, fn) => { const b = h('button', 'pc ' + (c.up ? red(c) ? 'red' : '' : 'down')); if (c.up) { b.append(h('span', '', RANK[c.r] + SUIT[c.s])); if (c.r === 12) { const m = document.createElement('canvas'); m.width = 44; m.height = 46; m.getContext('2d').drawImage(makeGlenn(1, { face: pick(['happy', 'side', 'ok']) }), -20, -10); b.append(m); } b.setAttribute('aria-label', RANK[c.r] + ' of ' + ['spades', 'hearts', 'clubs', 'diamonds'][c.s]); } else b.setAttribute('aria-label', 'Face-down card'); if (fn) b.onclick = fn; return b; };
+  const face = (c, fn) => { const b = h('button', 'pc ' + (c.up ? red(c) ? 'red' : '' : 'down')); if (c.up) { b.append(h('span', '', RANK[c.r] + SUIT[c.s])); if (c.r === 12 && !away()) { const m = document.createElement('canvas'); m.width = 44; m.height = 46; m.getContext('2d').drawImage(makeGlenn(1, { face: pick(['happy', 'side', 'ok']) }), -20, -10); b.append(m); } b.setAttribute('aria-label', RANK[c.r] + ' of ' + ['spades', 'hearts', 'clubs', 'diamonds'][c.s]); } else b.setAttribute('aria-label', 'Face-down card'); if (fn) b.onclick = fn; return b; };
   const go = (from, i) => {
-    const run = from.slice(i), c = run[0]; if (!c.up) return; if (c.r === 12) note.textContent = pick(KING);
+    const run = from.slice(i), c = run[0]; if (!c.up) return; if (c.r === 12) note.textContent = away() ? 'There’s nobody on this one.' : pick(KING);
     let to = run.length === 1 && home(c) ? found[c.s] : tab.find(p => p !== from && p.length && fits(c, p)) || (c.r === 12 && (i || from === waste) ? tab.find(p => !p.length) : null);
-    if (!to) return sfx('wobble'); to.push(...from.splice(i)); if (from.length && from !== waste) from.at(-1).up = true; sfx('letter', 1.2); draw(); if (found.every(f => f.length === 13)) { note.textContent = 'You won! Glenn is proud of you. All four of him.'; sfx('right'); }
+    if (!to) return sfx('wobble'); to.push(...from.splice(i)); if (from.length && from !== waste) from.at(-1).up = true; sfx('letter', 1.2); draw(); if (found.every(f => f.length === 13)) { note.textContent = away() ? 'You won.' : 'You won! Glenn is proud of you. All four of him.'; sfx('right'); }
   };
   const gap = t => h('div', 'pc none', t || '');
   const draw = () => {
@@ -92,10 +94,12 @@ const papers = {
 };
 /** Somebody could write back to that last one. UW.reply says when. */
 function mail(W) {
-  lister(W, 'mail', MAIL, 'Somebody forgot to log out.', name => { saw(name); W.foot.replaceChildren(); if (UW.reply && name === 'Re: Can we keep ONE?') { const b = h('button', '', 'Reply'); b.onclick = () => UW.reply?.(); W.foot.append(b); } });
+  $('#junk [data-id=mail]')?.classList.remove('nudge'); lister(W, 'mail', S.end === 'gone' ? [['Computer 9', 'Just now', 'Did he say anything? Carol'], ...MAIL] : MAIL, 'Somebody forgot to log out.', name => { saw(name); W.foot.replaceChildren(); if (UW.reply && name === 'Re: Can we keep ONE?') { const b = h('button', '', 'Reply'); b.onclick = () => UW.reply?.(); W.foot.append(b); } });
 }
 function buddies(W) {
-  lister(W, 'buddy', [['GlennTheWizard412', 'now', (UW.act === 'shutdown' ? GOING[S.end] : AWAY[UW.act]) || AWAY.ask], ['xX_dragongrl_Xx', '3:12 PM', 'Away: brb dinner (she’s been at dinner since 2002)'], ['TylerRulez88', 'idle', 'Away: if u can read this ur NOSY'], ['Mrs_Alvarez_Rm12', 'idle', 'Away: Please do not message me during math, Tyler.'], ['Diane', 'online', 'rawr'], ['PRINTER_2', 'online', 'help']], '1 buddy is online. It’s the printer.');
+  lister(W, 'buddy', [['GlennTheWizard412', 'now', (UW.act === 'shutdown' ? GOING[S.end] : AWAY[UW.act]) || AWAY.ask], ['xX_dragongrl_Xx', '3:12 PM', 'Away: brb dinner (she’s been at dinner since 2002)'], ['TylerRulez88', 'idle', 'Away: if u can read this ur NOSY'], ['Mrs_Alvarez_Rm12', 'idle', 'Away: Please do not message me during math, Tyler.'], S.end !== 'kept' && /^(bin|shutdown)$/.test(UW.act) ? ['Diane', 'offline', 'Last message: rawr'] : ['Diane', 'online', 'rawr'], ['PRINTER_2', 'online', 'help']], '1 buddy is online. It’s the printer.', name => {
+    W.foot.replaceChildren(); if (name !== 'GlennTheWizard412') return; const b = h('button', '', 'Say hi'); b.onclick = () => { b.remove(); const t = hi(); $('.peek', W.body).textContent = t ? `GlennTheWizard412: ${t}` : 'GlennTheWizard412 is offline. Your message was not sent.'; }; W.foot.append(b);
+  });
 }
 function tunes(W) {
   const was = playing(); lister(W, 'music', TUNES.map(([a, b]) => [a, b, `Now playing: ${a}`]), '3 people are sharing. All of them are you.', name => { const s = TUNES.find(t => t[0] === name)[2]; if (s) { play(s); return; } sfx('error'); $('.peek', W.body).textContent = 'That was a virus. It’s all right, the other viruses ate it.'; });
@@ -108,8 +112,8 @@ function tidy(W) {
   c.onclick = e => { const b = c.getBoundingClientRect(), i = ((e.clientX - b.left) / b.width * X | 0) + ((e.clientY - b.top) / b.height * Y | 0) * X; if (i === me) { sfx('wobble'); note.textContent = 'The purple one says: “Excuse me. I live here.”'; } };
 }
 function saver() {
-  const s = h('div', 'saver'), c = makeGlenn(2, { pose: 'dance', face: 'happy' }); s.append(c, h('p', '', 'Click to wake up')); document.body.append(s); let x = 40, y = 60, vx = 2.2, vy = 1.7, hue = 0; const bye = e => { e.preventDefault(); e.stopPropagation(); s.remove(); removeEventListener('keydown', bye, true); clearInterval(go); };
-  const go = setInterval(() => { x += vx; y += vy; let n = 0; if (x < 0 || x > innerWidth - 168) { vx = -vx; x = Math.max(0, Math.min(innerWidth - 168, x)); n++; } if (y < 0 || y > innerHeight - 208) { vy = -vy; y = Math.max(0, Math.min(innerHeight - 208, y)); n++; } if (n) { hue += 70; c.style.filter = `hue-rotate(${hue}deg)`; sfx(n > 1 ? 'right' : 'blip'); } c.style.transform = `translate(${x}px, ${y}px)`; }, 25);
+  const s = h('div', 'saver'), c = makeGlenn(2, { pose: 'dance', face: 'happy' }); if (away()) c.style.visibility = 'hidden'; s.append(c, h('p', '', 'Click to wake up')); document.body.append(s); let x = 40, y = 60, vx = 2.2, vy = 1.7, hue = 0; const bye = e => { e.preventDefault(); e.stopPropagation(); s.remove(); removeEventListener('keydown', bye, true); clearInterval(go); };
+  const go = setInterval(() => { x += vx; y += vy; let n = 0; if (x < 0 || x > innerWidth - 168) { vx = -vx; x = Math.max(0, Math.min(innerWidth - 168, x)); n++; } if (y < 0 || y > innerHeight - 208) { vy = -vy; y = Math.max(0, Math.min(innerHeight - 208, y)); n++; } if (n && !away()) { hue += 70; c.style.filter = `hue-rotate(${hue}deg)`; sfx(n > 1 ? 'right' : 'blip'); } c.style.transform = `translate(${x}px, ${y}px)`; }, 25);
   s.addEventListener('click', bye); addEventListener('keydown', bye, true);
 }
 function page(W) {

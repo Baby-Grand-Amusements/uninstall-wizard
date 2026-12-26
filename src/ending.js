@@ -16,7 +16,7 @@ export async function properly() {
 }
 
 export async function bin() {
-  clock('2:56 PM'); let c, done; const over = new Promise(r => { done = r; }); let W, L, met = false, busy = false, asking = false; if (S.word) save.checkpoint({ word: S.word, why: S.why, ads: S.ads, spent: Date.now() - S.start, toys: [...S.toys] });
+  clock('2:56 PM'); let c, done; const over = new Promise(r => { done = r; }); let W, L, met = false, busy = false, asking = false; if (S.word) save.checkpoint({ word: S.word, why: S.why, ads: S.ads, spent: Date.now() - S.start, toys: [...S.toys], hi: S.hi });
   const upstairs = () => { if (!L?.el.isConnected) return false; L.front(); hint(L.glenn, 'I’m up here. One thing at a time.', 0, 2400); return true; };
   const writeBack = async () => { if (busy || asking || upstairs()) return; W?.close(); L = letter(); await L.won; UW.reply = null; busy = true; dropIcon('bin'); L.close(); clearWins(); await restore(); done('kept'); };
   const floppy = async () => { if (busy || upstairs()) return; if (!met) return box('Floppy (A:)', 'One blank disk, 1,440 KB.\n\nThe label says “MINE” in crayon.', 'floppy'); busy = true; const r = await pack(); busy = false; if (r) { W.close(); done('saved'); } };
@@ -55,7 +55,7 @@ async function pack() {
 
 export async function shutdown() {
   if (S.end === 'kept') return leaveOn();
-  clock(S.end === 'gone' ? '2:58 PM' : '2:59 PM'); play(null); await order(2); const st = $('#start'); st.classList.add('nudge'); UW.off = 1; await new Promise(r => { UW.goOff = r; }); st.classList.remove('nudge'); $('#menu').hidden = true; clearWins(); sfx('bye'); await sleep(1500);
+  clock(S.end === 'gone' ? '2:58 PM' : '2:59 PM'); play(null); clearWins(); await order(2); if (S.end === 'gone') { sfx('ding'); $('#junk [data-id=mail]')?.classList.add('nudge'); } const st = $('#start'); st.classList.add('nudge'); UW.off = 1; await new Promise(r => { UW.goOff = r; }); st.classList.remove('nudge'); $('#menu').hidden = true; clearWins(); sfx('bye'); await sleep(1500);
   const b = $('#black'); b.hidden = false; b.className = 'safe'; b.innerHTML = '<div>It is now safe to turn off\nyour computer.<button class="power" aria-label="Power off">⏻</button></div>'; await once($('.power', b)); sfx('off'); b.innerHTML = ''; b.classList.add('dot'); await sleep(900);
   b.className = 'later'; b.innerHTML = ''; await sleep(900); const t = S.end === 'gone' ? ['The truck was early.', 'Twenty-two years later'] : ['The truck was late.', 'Carol gave it the wrong address.', 'Twenty-two years later']; for (const x of t) { b.textContent = x; await sleep(2600); b.textContent = ''; await sleep(500); }
 }
