@@ -15,7 +15,7 @@ export const where = () => $('.under .glenn') || [...document.querySelectorAll('
 
 let typed = '';
 addEventListener('keydown', e => {
-  if (e.ctrlKey || e.metaKey || e.altKey || e.key.length !== 1 || UW.act === 'castle' || UW.act === 'later' || !$('#shield').hidden) return;
+  if (e.target.matches?.('input') || e.ctrlKey || e.metaKey || e.altKey || e.key.length !== 1 || UW.act === 'castle' || UW.act === 'later' || !$('#shield').hidden) return;
   typed = (typed + e.key.toLowerCase()).slice(-12); if (e.key === ' ' && /\b(hi|hey|hello) $/.test(typed)) e.preventDefault(); // or the space would press whichever button is lit
   if (!/\b(hi|hey|hello) glenn$/.test(typed)) return; typed = ''; const g = where(), t = g && hi(); if (t) hint(g, t, g.g ? { face: 'happy' } : 0, 3200);
 }, true);
