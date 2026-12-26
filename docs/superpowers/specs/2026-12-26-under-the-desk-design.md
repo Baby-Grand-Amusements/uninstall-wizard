@@ -11,3 +11,13 @@ Glenn comes over to bug you if you play too long. The details are my calls.
   On the third visit he lends you his hat, which clears everything near it. Click him and he leaves. If he's
   busy he shouts from where he is. If the story moves on, he goes straight back. Once he's gone, nobody comes.
 - **No colour needed.** Every flavour has its own tooth marks. It works by mouse, finger or keyboard.
+
+## Printer and Encyclo '97
+
+Agreed after going through the desktop: 12 programs did something, 7 were one joke in a box. These two now work.
+The other five stay as they are, because they're funny when they're quick.
+
+- **Printer.** Load a crayon and a page comes out in that colour. Cancelling makes more copies. The last page is
+  Priya's certificate, stuck behind BUTT.DOC since 1999.
+- **Encyclo '97.** Look up a word, or click through. Glenn has written in the margins. His own page changes with
+  the ending. Misspellings are found and gently noted.
