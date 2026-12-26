@@ -34,6 +34,11 @@ const HANDS = {
   dance: [[[12, 44], [66, 72]], [[18, 72], [72, 44]]], phone: [[[21, 74], [62, 48]], [[21, 74], [62, 47]]], point: [[[21, 74], [78, 60]], [[21, 74], [76, 60]]],
   hips: [[[22, 70], [62, 70]], [[22, 70], [62, 70]]], hold: [[[34, 74], [50, 74]], [[34, 75], [50, 75]]], fall: [[[10, 40], [74, 40]], [[14, 34], [70, 34]]],
 };
+/** What he puts on his head when he can't find his hat. */
+const WEAR = {
+  cup: (add, X, y) => { add(poly([X - 11, y + 2], [X - 7, y - 18], [X + 7, y - 18], [X + 11, y + 2]), '#fdfbf2', '#d9d3c2', poly([X + 4, y + 3], [X + 3, y - 19], [X + 12, y - 19], [X + 14, y + 3])); add(poly([X - 9.5, y - 4], [X - 8.3, y - 10], [X + 8.3, y - 10], [X + 9.5, y - 4]), '#d8344a', null, null, false); add(el(X, y + 2, 13, 2.4), '#fdfbf2'); },
+  wait: (add, X, y, f) => { for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4, on = (i + f * 4) % 8; add(el(X + Math.cos(a) * 9, y - 12 + Math.sin(a) * 9, 2.4), ['#4b35a0', '#6b57b8', '#8b7ccb', '#aba0dc', '#c4bce8', '#d6d0f0', '#e2def5', '#ece9f9'][on], null, null, false); } },
+};
 /** s: { pose, face, f (0/1), blink, talk, parts } */
 export function glenn(s) {
   const p = s.parts || ALL, pose = s.pose || 'idle', face = s.face || 'ok', f = s.f || 0, P = pen(W, H), dance = pose === 'dance';
@@ -69,6 +74,7 @@ export function glenn(s) {
   // Hat, or the lack of one
   const droop = face === 'sad' || pose === 'sad' ? 6 : 0, fly = pose === 'fall' ? -5 : 0, hatY = hy - 11 + fly;
   if (p.hat) { add(poly([X - 13, hatY], [X - 6, hatY - 18], [X + 1, hatY - 27 + droop], [X + 13, hatY - 24 + droop * 2], [X + 8, hatY - 17 + droop], [X + 13, hatY]), '#5a40b0', '#43308a', poly([X + 4, hatY], [X + 2, hatY - 20], [X + 14, hatY - 26 + droop * 2], [X + 16, hatY])); add(all(star(X - 3, hatY - 9, 3.6), star(X + 6, hatY - 15 + droop / 2, 2.4)), '#ffd84a', null, null, false); add(el(X, hatY + 1, 19, 4), '#6b4fc4', '#4d369a', g => g.fillRect(0, hatY + 2, W, 5)); }
+  else if (s.wear) WEAR[s.wear](add, X, hatY, f);
   else { add(all(line(1.2, [X - 3, hy - 13], [X - 5, hy - 18]), line(1.2, [X + 1, hy - 13], [X + 2, hy - 19])), '#f4f1ff'); add(el(X - 4, hy - 9, 3, 1.4), '#ffe6cf', null, null, false); }
   // Name tag. He is, after all, at work.
   if (p.robe && !p.beard) add(g => g.fillRect(X - 10, 60 + y, 11, 6), '#ffffff', '#c23a3a', g => g.fillRect(X - 10, 60 + y, 11, 2)); else if (p.robe) add(g => g.fillRect(X - 17, 66 + y, 9, 6), '#ffffff', '#c23a3a', g => g.fillRect(X - 17, 66 + y, 9, 2));
@@ -82,7 +88,7 @@ export function makeGlenn(scale = 2, g = {}) {
   const c = mk(W, H); c.className = 'glenn'; c.style.width = W * scale + 'px'; c.style.height = H * scale + 'px'; c.g = { pose: 'idle', face: 'ok', parts: { ...ALL }, ...g }; c.setAttribute('role', 'img'); c.setAttribute('aria-label', 'Glenn, a small wizard'); live.add(c); paint(c); return c;
 }
 function paint(c) {
-  const g = c.g, slow = g.pose === 'idle' || g.pose === 'sad' || g.pose === 'hips' || g.pose === 'hold', f = g.talk ? (n >> 0) & 1 : slow ? (n >> 3) & 1 : (n >> 1) & 1, blink = n % 34 < 1, k = [g.pose, g.face, f, blink, !!g.talk, JSON.stringify(g.parts)].join();
+  const g = c.g, slow = g.pose === 'idle' || g.pose === 'sad' || g.pose === 'hips' || g.pose === 'hold', f = g.talk ? (n >> 0) & 1 : slow ? (n >> 3) & 1 : (n >> 1) & 1, blink = n % 34 < 1, k = [g.pose, g.face, f, blink, !!g.talk, g.wear, JSON.stringify(g.parts)].join();
   if (k === c.k) return; c.k = k; c.getContext('2d').putImageData(glenn({ ...g, f, blink }), 0, 0);
 }
 setInterval(() => { n++; for (const c of live) c.isConnected ? (c.seen = 1, paint(c)) : c.seen && live.delete(c); }, 110);
