@@ -1,6 +1,6 @@
 // Part one: the wizard, the drawing of a progress bar, and three very bad hiding places.
 import { $, h, S, UW, sleep, once, win, box, say, hint, hush, write, icon, icons, addIcon, dropIcon, clock, clearWins, phone } from './os.js';
-import { makeGlenn } from './glenn.js'; import { sfx, play } from './audio.js'; import { litter } from './junk.js';
+import { makeGlenn } from './glenn.js'; import { sfx, play } from './audio.js'; import { litter } from './junk.js'; import { saw } from './letter.js';
 
 // Glenn, loose on the desktop.
 export const G = { el: null };
@@ -69,16 +69,18 @@ const KIDS = [
   ['MARCUS.SAV', 'Sep 1997', 'Wrote “butt” 61 times. Spelled it right every time. I was so proud.'], ['PRIYA.SAV', 'Feb 1999', 'Got “because” wrong 40 times. Stayed in at recess. Got it on 41. We both yelled.'], ['TOMMY_B.SAV', 'Oct 2000', 'Only ever clicked on the dragon. Nine hours. Never spelled a word.'],
   ['JESSICA.SAV', 'May 2001', 'Asked me if I was real. I didn’t have a line for that, so I said “Great job!”'], ['NORMALKID.SAV', 'Just now', ''], ['DWAYNE.SAV', 'Jan 2002', 'Never played. Typed “hi glenn” every morning, then went to math.'], ['MRS_ALVAREZ.SAV', 'Jun 2003', 'Substitute teacher. Played until six o’clock. Cried at “restaurant.” I won’t tell anyone.'], ['GUEST.SAV', 'Mar 2004', 'Nobody has logged in since March. I’ve kept the castle clean.'],
 ];
+/** The folder of saved games. Glenn hides in it once, and it follows him to the bin. */
+export function homework(onGlenn) {
+  if (S.home?.el.isConnected) return S.home.front(); const W = S.home = win({ title: 'C:\\SPELL\\HOMEWORK', art: 'folder', w: 500, body: '<div class="rows"></div><div class="peek">My favorites, out of 214. Pick one to look inside.</div>' });
+  for (const [n, d, t] of KIDS) { if (!t && (S.caught || !onGlenn)) continue; const b = h('button', '', `<span></span><span>${n}</span><small>${d}</small>`); b.firstChild.append(icon('doc', 24)); b.addEventListener('click', () => { if (!t) return onGlenn(); saw(n); for (const o of b.parentNode.children) o.classList.toggle('on', o === b); $('.peek', W.body).textContent = t; if (!b.seen) { b.seen = 1; S.read++; } }); $('.rows', W.body).append(b); }
+}
 export async function hide() {
   clearWins(); G.el?.remove(); clock('2:27 PM'); play('hide');
   // One: a text file with a hat on.
   await new Promise(r => { addIcon('fake', 'NOT_<wbr>GLENN.TXT', 'doc', () => r(), true); }); dropIcon('fake'); sfx('poof'); let c = glennAt(.5, .55, { pose: 'panic', face: 'wide' });
   await say(c, 'How?!', ['It said NOT Glenn. It was right in the name.', { pose: 'shrug', face: 'side' }], ['Well. You’ll never think to look in the homework.', { pose: 'hips', face: 'side' }], ['Forget I said homework.', { pose: 'panic', face: 'wide' }]); await runOff();
   // Two: a folder full of children, one of whom is 412.
-  await new Promise(r => { addIcon('home', 'Homework', 'folder', () => {
-    if (S.home?.el.isConnected) return S.home.front(); const W = S.home = win({ title: 'C:\\SPELL\\HOMEWORK', art: 'folder', w: 500, body: '<div class="rows"></div><div class="peek">My favorites, out of 214. Pick one to look inside.</div>' });
-    for (const [n, d, t] of KIDS) { if (!t && S.caught) continue; const b = h('button', '', `<span></span><span>${n}</span><small>${d}</small>`); b.firstChild.append(icon('doc', 24)); b.addEventListener('click', () => { if (!t) return r(); for (const o of b.parentNode.children) o.classList.toggle('on', o === b); $('.peek', W.body).textContent = t; if (!b.seen) { b.seen = 1; S.read++; } }); $('.rows', W.body).append(b); }
-  }).classList.add('nudge'); }); S.caught = 1; S.home?.close(); icons.home.classList.remove('nudge'); sfx('poof'); c = glennAt(.5, .55, { pose: 'panic', face: 'wide' });
+  await new Promise(r => { addIcon('home', 'Homework', 'folder', () => homework(r)).classList.add('nudge'); }); S.caught = 1; S.home?.close(); icons.home.classList.remove('nudge'); sfx('poof'); c = glennAt(.5, .55, { pose: 'panic', face: 'wide' });
   await say(c, 'I’m a normal kid! I love recess and bread!', ['...Fine.', { pose: 'sad', face: 'down' }], S.read > 1 ? ['You read some of those, didn’t you. They were good kids.', { pose: 'idle', face: 'sad' }] : ['Those are the kids’ saved games. Two hundred and fourteen of them. I read them at night.', { pose: 'idle', face: 'sad' }], ['Anyway! You’ll never find me now. I’ve been to the Find program. I’ve had a word.', { pose: 'hips', face: 'mad' }]); await runOff();
   // Three: the magnifying glass.
   await new Promise(r => { let n = 0; addIcon('find', 'Find', 'find', () => {
