@@ -29,7 +29,7 @@ About a minute each. You can't lose or get stuck: after three misses, Glenn give
 |---|---|---|---|---|
 | 1 | **School network, 2004.** Six little screens on a map. | Paper cup | He's too quick to click. The lunch menu says "chedar" and he stops to fix it. Then you misspell a sign yourself to trap him. | He slips out through the art room. |
 | 2 | **Art room, 2006.** Dollop 9: round, shiny, no labels. | Folder | Icons swell when you point, which shoves him along the row. Corner him, then drag him to the trash. | Here the trash lets things *out*. "Who LIVES like this?" |
-| 3 | **Tyler's computer, 2011.** Vitrine 7: all glass and reminders. | Update badge | He said yes to everything. Peel off 40 toolbars before it restarts. | It restarts anyway. Update 1 of 214. |
+| 3 | **Tyler's computer, 2011.** Conservatory 7: all glass and reminders. | Update badge | He said yes to everything. Peel off 40 toolbars before it restarts. | It restarts anyway. Update 1 of 214. |
 | 4 | **Today, 2026.** Plain 26: flat, white, nothing looks like a button. | Loading circle | "Select every square with a wizard." Then set a trap, and watch autocorrect fix it first. | "Somebody's already doing my job." He leaves. |
 | 5 | **The quiet part.** The white page from the hat ending. | His own | Turn autocorrect off. Type "hi glen." | "Two N's. ...Oh, it's YOU." You give him the hat. |
 
@@ -50,7 +50,7 @@ home with her. Her last message has "seperate" in it, on purpose. It's the only 
 - Four rounds of the same hide and seek. Every computer needs its own trick.
 - The goodbye stops mattering. The delete ending plays out in full first, and the chapter is always a choice.
 - Laughing at people who can't spell. The jokes are on autocorrect, texting and Brad. Glenn is kind to kids.
-- Copying real systems. Dollop, Vitrine and Plain are made up, with their own look, icons and sounds.
+- Copying real systems. Dollop, Conservatory and Plain are made up, with their own look, icons and sounds.
 - Running long. About five minutes. If a scene drags, it gets cut down.
 
 ## Approaches
@@ -72,4 +72,5 @@ Each step can be played before the next one starts.
 6. The red pen, the running jokes, and a full playthrough on a computer and a phone.
 
 It has to work by mouse, finger and keyboard, and with sound off. On a phone, "type it" becomes tap the page, as in
-Room 12. The names Dollop, Vitrine and Plain need a quick check that nobody well known is using them. [call]
+Room 12. The names Dollop, Conservatory and Plain were looked up on 2026-12-26 and nobody well known is using them. (Vitrine, the
+first name for 2011, was taken.)

@@ -52,6 +52,7 @@ Plain JavaScript modules, with no game engine, no framework and no build step wh
 | `src/missing.js` | Missing Somebody, a chapter that isn't finished. Add `?missing` to the address to play what there is. |
 | `src/school.js`, `src/net.js` | The school network, and which words he can't walk past |
 | `src/art.js`, `src/row.js` | The art room, and a row of blobs that shove |
+| `src/tyler.js`, `src/bars.js` | Tyler's computer, and forty toolbars |
 | `src/clip.js` | A paperclip |
 | `src/glenn.js` | Draws Glenn, one part at a time. Any part can be missing. |
 | `src/os.js` | Windows, icons and speech balloons |
