@@ -7,7 +7,7 @@ export function createSave(getStore) {
   const S = { clues: list(d.clues, x => typeof x === 'string'), ends: list(d.ends, x => Object.hasOwn(ENDS, x)), bin: plain(d.bin), onclue: null };
   const put = () => { try { getStore().setItem(KEY, JSON.stringify({ clues: [...S.clues], ends: [...S.ends], bin: S.bin })); } catch {} }; // no storage: it only forgets
   S.clue = id => { if (S.clues.has(id)) return; S.clues.add(id); put(); S.onclue?.(id); };
-  S.end = id => { S.ends.add(id); put(); }; S.checkpoint = o => { S.bin = o; put(); };
+  S.end = id => { S.ends.delete(id); S.ends.add(id); put(); }; S.last = () => [...S.ends].pop(); S.checkpoint = o => { S.bin = o; put(); };
   return S;
 }
 export const save = createSave(() => localStorage);

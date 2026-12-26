@@ -14,3 +14,8 @@ Agreed in conversation, 2026-12-26. Small additions, no new scenes. The details 
 
 Considered for the paperclip: a cameo in Brad's scene (too crowded, and two helpers spoil the joke) and a desktop
 icon (not subtle).
+
+## One last touch
+
+The start-up line "Checking for wizards ... 1" remembers how you left him last time. First visit: unchanged.
+Deleted: "0", a long pause, then "Checking again ... 1". Floppy: "1 (drive A)". Kept: "still 1".
