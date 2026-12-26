@@ -1,6 +1,6 @@
 // Seven years of other people's stuff. None of it matters. Most of it works.
 import { $, h, S, UW, win, box, hint, icon, phone } from './os.js';
-import { makeGlenn, diane, W as GW, H as GH } from './glenn.js'; import { sfx, play, playing } from './audio.js'; import { saw } from './letter.js'; import { hi } from './hi.js';
+import { makeGlenn, diane, W as GW, H as GH } from './glenn.js'; import { sfx, play, playing } from './audio.js'; import { saw } from './letter.js'; import { hi } from './hi.js'; import { desk } from './desk.js';
 
 /** Glenn has left the computer, one way or the other. */
 const away = () => UW.act === 'shutdown' && S.end !== 'kept';
@@ -128,7 +128,8 @@ let fish = 0; const FISH = ['asdf jkl;', 'asdf jkl;\n\nThe fish would like you t
 
 /** [id, label, picture, what happens]. The first ones are the best ones, since a small phone only has room for ten or so. */
 export const JUNK = [
-  ['cards', 'Solitaire', 'cards', () => one('cards', { title: 'Solitaire', art: 'cards', w: 430 }, solitaire)], ['paint', 'Paint', 'paint', () => one('paint', { title: 'untitled - Paint', art: 'paint', w: 420 }, paint)],
+  ['cards', 'Solitaire', 'cards', () => one('cards', { title: 'Solitaire', art: 'cards', w: 430 }, solitaire)], ['gum', 'Under the Desk', 'gum', () => one('gum', { title: 'Under the Desk', art: 'gum', w: 372 }, W => desk(W, away))],
+  ['paint', 'Paint', 'paint', () => one('paint', { title: 'untitled - Paint', art: 'paint', w: 420 }, paint)],
   ['mail', 'Carol’s Mail', 'mail', () => one('mail', { title: 'Mail: carol@district', art: 'mail', w: 500 }, mail)], ['tunes', 'TuneBandit', 'music', () => one('tunes', { title: 'TuneBandit', art: 'music', w: 460 }, tunes)],
   ['web', 'The Internet', 'web', () => one('web', { title: 'TYLERS PAGE', art: 'web', w: 420 }, page)], ['mines', 'Dragon Sweeper', 'dragon', () => one('mines', { title: 'Dragon Sweeper', art: 'dragon', w: 340 }, sweeper)],
   ['buddy', 'BuddyTalk', 'buddy', () => one('buddy', { title: 'BuddyTalk', art: 'buddy', w: 420 }, buddies)], ['saver', 'Screen Saver', 'saver', saver], ['secret', 'MARCUS_<wbr>SECRET.TXT', 'doc', () => box('MARCUS_SECRET.TXT', 'butt butt butt butt butt butt butt butt butt butt butt butt butt\n\n(It goes on like this for some time.)', 'doc')],

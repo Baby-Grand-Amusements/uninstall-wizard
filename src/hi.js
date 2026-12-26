@@ -11,7 +11,7 @@ export function hi() {
   const first = UW.act === 'ask' && !$('.wiz'), k = first ? 'first' : UW.act, t = first ? '...Did somebody say hi?' : HI[k]; if (!t) return ''; S.hi = 1; const again = S.hiAt === k; S.hiAt = k; return again ? 'Hi again.' : t;
 }
 /** Wherever he is right now. Sometimes that's inside an icon. */
-const where = () => [...document.querySelectorAll('#stage .glenn, #wins .wiz .glenn, #wins .wire .glenn, #wins .barbox .glenn, #wins .bins .glenn, #wins .ad .glenn')].filter(g => g.style.visibility !== 'hidden').at(-1) || (UW.act === 'hide' ? icons.fake || icons.find || icons.home : UW.act === 'ask' ? icons.castle : null);
+export const where = () => $('.under .glenn') || [...document.querySelectorAll('#stage .glenn, #wins .wiz .glenn, #wins .wire .glenn, #wins .barbox .glenn, #wins .bins .glenn, #wins .ad .glenn')].filter(g => g.style.visibility !== 'hidden').at(-1) || (UW.act === 'hide' ? icons.fake || icons.find || icons.home : UW.act === 'ask' ? icons.castle : null);
 
 let typed = '';
 addEventListener('keydown', e => {
