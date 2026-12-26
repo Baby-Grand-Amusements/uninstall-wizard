@@ -6,6 +6,10 @@ test('clues, endings and the checkpoint survive a reload', () => {
   const s = store(), a = createSave(() => s); a.clue('priya'); a.end('gone'); a.checkpoint({ word: 'STAY' });
   const b = createSave(() => s); assert.deepEqual([...b.clues], ['priya']); assert.deepEqual([...b.ends], ['gone']); assert.equal(b.bin.word, 'STAY');
 });
+test('the last ending is the latest one, even a repeat', () => {
+  const s = store(), a = createSave(() => s); assert.equal(a.last(), undefined); a.end('gone'); a.end('kept'); assert.equal(a.last(), 'kept');
+  a.end('gone'); assert.equal(a.last(), 'gone'); assert.equal(createSave(() => s).last(), 'gone'); assert.equal(a.ends.size, 2);
+});
 test('a browser that blocks storage only forgets', () => {
   const a = createSave(() => { throw new Error('blocked'); }); a.clue('priya'); a.end('kept'); a.checkpoint({});
   assert.ok(a.clues.has('priya')); assert.ok(a.ends.has('kept'));
