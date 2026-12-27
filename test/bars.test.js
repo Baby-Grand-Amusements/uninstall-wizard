@@ -10,5 +10,5 @@ test('a manager leaves one friend, and the friend leaves nobody', () => { const 
 test('you can always dig him out, even if he says yes to everything', () => {
   let list = [...BARS, ...OFFERS.flatMap((o, i) => o.gets.map((name, j) => ({ id: 200 + i * 2 + j, name, kind: '' })))], n = 0, next = 500; while (list.length) { list = press(list, list[0].id, { id: next++ }).list; assert.ok(++n < 80); } assert.ok(n < 60);
 });
-test('shaking takes the top ones and never more than there are', () => { assert.deepEqual(shake(BARS).gone.map(b => b.id), [0, 1, 2, 3, 4]); assert.equal(shake(BARS.slice(0, 2)).list.length, 0); });
+test('shaking takes the top ones and never more than there are', () => { assert.deepEqual(shake(BARS).gone.map(b => b.id), [0, 1, 2, 3, 4, 5, 6]); assert.equal(shake(BARS.slice(0, 2)).list.length, 0); });
 test('every comment has something wrong with it, where you can click it', () => { for (const p of POSTS) assert.ok(p.text.includes(p.bad) && p.says); });

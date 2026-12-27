@@ -22,7 +22,7 @@ export const STILL = {
 /** What he does about it: comes running, or leaves it alone. */
 export const bait = w => !(w in STILL);
 /** How long he stands still for it, in ms. He gets quicker, and three misses make him slower again. */
-export const HOLD = [3600, 3200, 2800, 2800];
+export const HOLD = [3600, 3000];
 export const hold = (caught, missed) => HOLD[Math.min(caught, HOLD.length - 1)] * (1 + Math.floor(missed / 3));
 /** Somewhere else to be. Never the same computer twice running, unless it's the only one. */
 export function hop(live, last, rnd = Math.random) { const o = live.filter(x => x !== last), from = o.length ? o : live; return from[Math.floor(rnd() * from.length)]; }
