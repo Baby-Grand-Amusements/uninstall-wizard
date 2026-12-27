@@ -21,12 +21,12 @@ export async function art() {
   const c = makeGlenn(1, { parts: { ...ALL, hat: 0 }, wear: 'folder', pose: 'idle', face: 'side' }); D.append(c);
 
   // Where everything is. The row is worked out from scratch every frame.
-  let g = Math.ceil(N / 2), px = null, slot = null, busy = true, held = null, round = 0, streak = 0, leaps = 0, moved = performance.now(), slips = 0, asked = 0, corners = 0, away = 0, air = 0, key = null; const LEAPS = [1, 2, 1];
+  let g = Math.ceil(N / 2), px = null, slot = null, busy = true, held = null, round = 0, streak = 0, leaps = 0, moved = performance.now(), slips = 0, asked = 0, corners = 0, away = 0, air = 0, key = null; const LEAPS = [1, 1, 1];
   const size = () => { const wide = Math.min(innerWidth - (phone() ? 16 : 80), 900), me = phone() ? 56 : 84, b = Math.min(72, (wide - me) / N); return { me, b, left: (innerWidth - me - b * N) / 2, rest: Array.from({ length: N + 1 }, (_, i) => i === g ? me : b), floor: innerHeight - (phone() ? 34 : 44) }; };
   const jump = () => { air = 1; moved = performance.now(); };
   const point = x => {
     px = x; if (busy || held || x == null) { slot = x == null ? null : slot; return; } const z = size(), to = under(z.rest, z.left, x);
-    for (const s of path(slot, to)) { if (s !== slot) sfx('letter', .8 + s * .08); slot = s; if (s === g) continue; const n = shove(g, s, N); if (n === g) { if (Math.abs(s - g) === 1) moved = performance.now(); continue; } streak++; moved = performance.now(); if (streak >= 3 && leaps < LEAPS[round] && !cornered(n, N)) { leaps++; streak = 0; g = leap(g, s, N); jump(); sfx('slide'); aside('Glenn', ['Hup!', 'Over you go. Over I go.', 'I can do this all day. I can’t, actually.'][Math.min(2, round + leaps - 1)], 2600); slot = to; break; } g = n; c.g.face = 'wide'; c.g.pose = 'panic'; if (cornered(g, N)) { corners++; sfx('bonk'); task(CORNER[round]); if (corners > 2) aside('Glenn', 'Fine. I’m having a sit down. I’ll be right here.', 3000); } }
+    for (const s of path(slot, to)) { if (s !== slot) sfx('letter', .8 + s * .08); slot = s; if (s === g) continue; const n = shove(g, s, N); if (n === g) { if (Math.abs(s - g) === 1) moved = performance.now(); continue; } streak++; moved = performance.now(); if (streak >= 3 && leaps < LEAPS[round] && !cornered(n, N)) { leaps++; streak = 0; g = leap(g, s, N); jump(); sfx('slide'); aside('Glenn', ['Hup!', 'Over you go. Over I go.', 'I can do this all day. I can’t, actually.'][round], 2600); slot = to; break; } g = n; c.g.face = 'wide'; c.g.pose = 'panic'; if (cornered(g, N)) { corners++; sfx('bonk'); task(CORNER[round]); if (corners > 2) aside('Glenn', 'Fine. I’m having a sit down. I’ll be right here.', 3000); } }
   };
   function draw() {
     if (!D.isConnected) return; requestAnimationFrame(draw); const z = size(), now = performance.now(); if (turned()) moved = now; const o = layout(z.rest, z.left, busy || held ? null : px, g, phone() ? .5 : .75, z.b * 2.1);

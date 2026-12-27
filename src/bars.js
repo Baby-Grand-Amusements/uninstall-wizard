@@ -14,7 +14,7 @@ export function press(list, id, extra = {}) {
   const gone = b.kind === 'eats' ? list.slice(i, i + 4) : [b], came = b.kind === 'twin' ? [{ id: extra.id ?? id + 1000, name: b.name === 'Toolbar Manager' ? 'Toolbar Manager Manager' : 'Even More Buttons', kind: '' }] : [], rest = list.filter(x => !gone.includes(x)); rest.splice(i, 0, ...came); return { list: rest, gone, came };
 }
 /** He loses his temper, and the top few come off. */
-export const shake = (list, n = 5) => ({ gone: list.slice(0, n), list: list.slice(n) });
+export const shake = (list, n = 7) => ({ gone: list.slice(0, n), list: list.slice(n) });
 /** Things people offer him. He says yes to all of it. */
 export const OFFERS = [
   { ask: 'Would you like a toolbar for finding toolbars?', gets: ['Toolbar Finder', 'Toolbar Finder Finder'] }, { ask: 'Your computer is lonely. Send it a friend?', gets: ['A Friend', 'His Friend'] },

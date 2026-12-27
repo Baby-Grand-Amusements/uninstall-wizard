@@ -55,7 +55,8 @@ he goes. All the messages say "with Brad", which he doesn't notice until the whi
 - The goodbye stops mattering. The delete ending plays out in full first, and the chapter is always a choice.
 - Laughing at people who can't spell. The jokes are on autocorrect, texting and Brad. Glenn is kind to kids.
 - Copying real systems. Dollop, Conservatory and Plain are made up, with their own look, icons and sounds.
-- Running long. About five minutes. If a scene drags, it gets cut down.
+- Running long. About five minutes. If a scene drags, it gets cut down. (Measured at a steady reader's pace after the
+  polish pass: a bit under seven, a fifth of it the ending. The school went from four traps to two.)
 
 ## Approaches
 

@@ -9,7 +9,7 @@ const DRAW = {
   candle: '<path d="M23 24h14v26H23z" fill="#f4e6d2"/><path d="M30 6q8 10 0 15-8-5 0-15z" fill="#ff9d2e"/><path d="M16 49h28v5H16z" fill="#9aa2ad"/>', sock: '<path d="M24 7h16v24q0 5-5 9l-9 10q-6 5-12 1t0-12l10-11z" fill="#5b8def"/><path d="M24 7h16v7H24z" fill="#ffb3c4"/><path d="M13 40q8 1 9 13-5 1-8-2-5-5-1-11z" fill="#ffb3c4"/>',
   moon: '<path d="M38 8a23 23 0 1 0 14 34A20 20 0 0 1 38 8z" fill="#f2cf5b"/>', cream: '<path d="M30 5 42 32H18z" fill="#dba35b"/><circle cx="30" cy="38" r="14" fill="#ffc2d4"/><path d="M17 44q3 11 8 8 4 6 9 1 5 3 9-9z" fill="#ffc2d4"/>', tree: '<path d="M30 4 46 30H36l12 17H12l12-17H14z" fill="#3f9a5f"/><path d="M26 47h8v8h-8z" fill="#7d5a3a"/>',
 };
-const NOTES = [['Wishing you a wonderful day filled with joy and laughter!', 'Kevin'], ['Wishing you a joyful day filled with wonder and laughter!', 'Moira', 1], ['Happy birthday. I feel like we’re missing somebody.', 'Carol', 0, 1]];
+const NOTES = [['Wishing you a wonderful day filled with joy and laughter!', 'Kevin'], ['Wishing you a joyful day filled with wonder and laughter!', 'Moira', 1], ['Happy birthday. I feel like we’re missing somebody.', 'Dot, front desk', 0, 1]];
 
 export async function plain() {
   document.body.classList.add('now'); const m = $('#modern'), touch = phone() ? 'Tap' : 'Click'; m.hidden = false; $('#black').hidden = true;
