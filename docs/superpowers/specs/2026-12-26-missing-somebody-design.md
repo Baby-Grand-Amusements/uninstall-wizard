@@ -36,6 +36,10 @@ About a minute each. You can't lose or get stuck: after three misses, Glenn give
 **Last beat.** Carol's 2004 mail, "Did he say anything?", finally has a Reply button. She retires on Friday. He goes
 home with her. Her last message has "seperate" in it, on purpose. It's the only thank-you he gets.
 
+**How scene 4 came out.** The check turns him down for having no hat, and passes Brad in a party hat. The trap is a birthday
+card everybody is signing: autocorrect puts the first mistake right, then turns "Happy" into "Hippo". Three of those and
+he goes. All the messages say "with Brad", which he doesn't notice until the white page. [call]
+
 ## Running through it
 
 - **The red pen.** Each computer has a few misspelled things to find. Click one and Glenn shouts the correction, which
