@@ -8,7 +8,7 @@
 
 <p align="center"><a href="https://dills122.github.io/uninstall-wizard/"><b>Play it in your browser</b></a></p>
 
-A short comedy game that happens inside an old school computer. The wizard's name is Glenn, he has lived there for seven years, and he has some ideas about how to stay. There are three endings, and one of them is hidden. It runs in any modern browser, on desktop or phone.
+A short comedy game that happens inside an old school computer. The wizard's name is Glenn, he has lived there for seven years, and he has some ideas about how to stay. There are four endings, and one of them is hidden. Another takes a while to get to. It runs in any modern browser, on desktop or phone.
 
 | | |
 | --- | --- |
@@ -19,7 +19,7 @@ A short comedy game that happens inside an old school computer. The wizard's nam
 
 ## Play
 
-**[Play online](https://dills122.github.io/uninstall-wizard/)**, nothing to install. It can’t be saved partway, so play it in one go. It does remember which endings you’ve found, and lets you go back to the last big choice. All you need is a mouse or a finger. Turn the sound on if you can.
+**[Play online](https://dills122.github.io/uninstall-wizard/)**, nothing to install. The main game can’t be saved partway, so play it in one go. It does remember which endings you’ve found, and lets you go back to the last big choice. If the story carries on after that, it remembers how far you got. All you need is a mouse or a finger. Turn the sound on if you can.
 
 To run it yourself, you need [Node.js](https://nodejs.org) 20.11 or newer.
 
@@ -49,7 +49,7 @@ Plain JavaScript modules, with no game engine, no framework and no build step wh
 | `src/desk.js`, `src/gum.js` | A game about gum, and the rules for it |
 | `src/office.js`, `src/book.js` | The printer, the encyclopedia and what’s written in it |
 | `src/hi.js` | Glenn, when somebody says hi |
-| `src/missing.js` | Missing Somebody, the chapter after the delete ending. It isn't switched on yet: add `?missing` to the address to play it. |
+| `src/missing.js` | Missing Somebody, the chapter after the delete ending |
 | `src/school.js`, `src/net.js` | The school network, and which words he can't walk past |
 | `src/art.js`, `src/row.js` | The art room, and a row of blobs that shove |
 | `src/tyler.js`, `src/bars.js` | Tyler's computer, and forty toolbars |
