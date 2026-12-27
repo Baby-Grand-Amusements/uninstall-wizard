@@ -1,6 +1,6 @@
 // Seven years of other people's stuff. None of it matters. Most of it works.
 import { $, h, S, UW, win, box, hint, icon, phone } from './os.js';
-import { makeGlenn, diane, W as GW, H as GH } from './glenn.js'; import { sfx, play, playing } from './audio.js'; import { saw } from './letter.js'; import { hi } from './hi.js';
+import { makeGlenn, diane, W as GW, H as GH } from './glenn.js'; import { sfx, play, playing } from './audio.js'; import { saw } from './letter.js'; import { hi } from './hi.js'; import { desk } from './desk.js'; import { printer, encyclo } from './office.js';
 
 /** Glenn has left the computer, one way or the other. */
 const away = () => UW.act === 'shutdown' && S.end !== 'kept';
@@ -128,13 +128,14 @@ let fish = 0; const FISH = ['asdf jkl;', 'asdf jkl;\n\nThe fish would like you t
 
 /** [id, label, picture, what happens]. The first ones are the best ones, since a small phone only has room for ten or so. */
 export const JUNK = [
-  ['cards', 'Solitaire', 'cards', () => one('cards', { title: 'Solitaire', art: 'cards', w: 430 }, solitaire)], ['paint', 'Paint', 'paint', () => one('paint', { title: 'untitled - Paint', art: 'paint', w: 420 }, paint)],
+  ['cards', 'Solitaire', 'cards', () => one('cards', { title: 'Solitaire', art: 'cards', w: 430 }, solitaire)], ['gum', 'Under the Desk', 'gum', () => one('gum', { title: 'Under the Desk', art: 'gum', w: 372 }, W => desk(W, away))],
+  ['paint', 'Paint', 'paint', () => one('paint', { title: 'untitled - Paint', art: 'paint', w: 420 }, paint)],
   ['mail', 'Carol’s Mail', 'mail', () => one('mail', { title: 'Mail: carol@district', art: 'mail', w: 500 }, mail)], ['tunes', 'TuneBandit', 'music', () => one('tunes', { title: 'TuneBandit', art: 'music', w: 460 }, tunes)],
   ['web', 'The Internet', 'web', () => one('web', { title: 'TYLERS PAGE', art: 'web', w: 420 }, page)], ['mines', 'Dragon Sweeper', 'dragon', () => one('mines', { title: 'Dragon Sweeper', art: 'dragon', w: 340 }, sweeper)],
   ['buddy', 'BuddyTalk', 'buddy', () => one('buddy', { title: 'BuddyTalk', art: 'buddy', w: 420 }, buddies)], ['saver', 'Screen Saver', 'saver', saver], ['secret', 'MARCUS_<wbr>SECRET.TXT', 'doc', () => box('MARCUS_SECRET.TXT', 'butt butt butt butt butt butt butt butt butt butt butt butt butt\n\n(It goes on like this for some time.)', 'doc')],
   ['fish', 'Type Reef', 'fish', () => box('Type Reef', FISH[fish++ % 3], 'fish')], ['paper', 'Display', 'paper', () => one('paper', { title: 'Display', art: 'paper', w: 300 }, display)], ['tidy', 'Disk Tidy', 'blocks', () => one('tidy', { title: 'Disk Tidy', art: 'blocks', w: 360 }, tidy)],
   ['nest', 'New Folder (3)', 'folder', () => folders(3)], ['y2k', 'Y2K_<wbr>PLAN.DOC', 'doc', () => box('Y2K_PLAN.DOC', '1. Turn it off before midnight.\n2. Turn it on again.\n3. Is it 1900?\n4. If it is 1900, call Carol.', 'doc')],
-  ['print', 'Printer', 'printer', () => box('Printer', 'PC LOAD CRAYON\n\n1 document waiting: BUTT.DOC, 412 copies.', 'printer')], ['book', 'Encyclo ’97', 'book', () => box('Encyclo ’97', 'WIZARD (n.) See GLENN.\nGLENN (n.) Please insert disc 6 of 9.', 'book')],
+  ['print', 'Printer', 'printer', () => one('print', { title: 'Printer', art: 'printer', w: 360 }, printer)], ['book', 'Encyclo ’97', 'book', () => one('book', { title: 'Encyclo ’97', art: 'book', w: 440 }, encyclo)],
   ['guard', 'VirusGuard ’01', 'shield', () => box('VirusGuard ’01', 'Your protection ran out 1,096 days ago.\n\nThreats found: 1\nName: Glenn\nThreat level: “aw”', 'shield')], ['short', 'Shortcut to Shortcut', 'short', () => box('Shortcut to Shortcut', 'This shortcut points to “Shortcut to Shortcut to Shortcut.”\n\nThat one points back here.', 'short')],
 ];
 const NOTICE = ['Oh, sure. Open that. I’ll just stand here.', 'I’m being uninstalled and you’re playing with the icons.', 'Take as long as you like. Really. Hours.', 'That one’s good, actually.'];

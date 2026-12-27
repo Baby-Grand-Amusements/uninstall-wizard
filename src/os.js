@@ -1,10 +1,15 @@
 // The computer: windows, icons, the balloon Glenn talks in, and time.
 import { sfx, unlock, mute, muted } from './audio.js';
 export const UW = globalThis.UW = { speed: 1, S: { read: 0, ads: 0, start: Date.now() } }, S = UW.S;
-export const $ = (q, r = document) => r.querySelector(q), sleep = ms => new Promise(r => setTimeout(r, ms / UW.speed));
+export const $ = (q, r = document) => r.querySelector(q), sleep = ms => new Promise(r => setTimeout(() => turned() ? upright.push(r) : r(), ms / UW.speed));
 export const h = (tag, cls = '', html = '') => { const e = document.createElement(tag); e.className = cls; if (html instanceof Node) e.append(html); else e.innerHTML = html; return e; };
 export const once = (e, ev = 'click') => new Promise(r => e.addEventListener(ev, r, { once: true }));
 export const phone = () => innerWidth < 620;
+
+// A phone on its side is too short to play on. Everything waits until it's stood up again.
+const flat = matchMedia('(orientation: landscape) and (max-height: 480px) and (min-width: 480px) and (pointer: coarse)'), turn = $('#turn'), upright = []; let fine = false;
+export const turned = () => !turn.hidden;
+const tilt = () => { turn.hidden = fine || !flat.matches; if (turn.hidden) for (const r of upright.splice(0)) r(); }; flat.addEventListener('change', tilt); $('button', turn).addEventListener('click', () => { fine = true; tilt(); }); tilt();
 addEventListener('pointerdown', unlock, true); addEventListener('keydown', unlock, true);
 addEventListener('click', e => { if (e.target.closest('button')) sfx('click'); }, true);
 
@@ -38,6 +43,7 @@ const K = '#1a1430', ART = {
   short: [[K, 2, 2, 12, 12], ['#ffffff', 3, 3, 10, 10], [K, 5, 9, 2, 3], [K, 5, 7, 4, 2], [K, 8, 5, 2, 6], [K, 10, 6, 1, 4], [K, 11, 7, 1, 2]],
   phone: [[K, 1, 3, 14, 5], [K, 3, 7, 10, 3], [K, 2, 9, 12, 5], ['#d8344a', 2, 4, 12, 2], ['#d8344a', 2, 6, 3, 1], ['#d8344a', 11, 6, 3, 1], ['#d8344a', 3, 10, 10, 3], ['#ffffff', 6, 10, 4, 3], [K, 7, 11, 2, 1]],
   brad: [[K, 3, 1, 10, 8], [K, 2, 2, 12, 6], ['#f0c75a', 4, 2, 8, 6], ['#f0c75a', 3, 3, 10, 4], ['#ffffff', 5, 3, 2, 3], ['#ffffff', 9, 3, 2, 3], [K, 6, 4, 1, 2], [K, 10, 4, 1, 2], [K, 4, 8, 4, 7], [K, 8, 8, 4, 7], ['#d9a63a', 5, 8, 2, 6], ['#d9a63a', 9, 8, 2, 6]],
+  gum: [[K, 1, 2, 14, 3], ['#a87a4b', 2, 3, 12, 1], [K, 2, 5, 6, 5], [K, 7, 5, 6, 5], [K, 5, 8, 6, 6], ['#e0506a', 3, 5, 4, 4], ['#5fcf9a', 8, 5, 4, 4], ['#4aa0ea', 6, 9, 4, 4], ['#ffc0cb', 3, 5, 2, 1], ['#c8f5df', 8, 5, 2, 1], ['#c4e4ff', 6, 9, 2, 1]],
   exe: [[K, 1, 2, 14, 12], ['#f4f1ff', 2, 3, 12, 10], ['#3a2f86', 2, 3, 12, 2], ['#9aa2b8', 4, 7, 8, 1], ['#9aa2b8', 4, 9, 6, 1]],
 };
 ART.binfull = [...ART.bin.slice(1), [K, 4, 0, 5, 3], ['#ffffff', 5, 1, 3, 2], [K, 8, 0, 5, 3], ['#ffe98a', 9, 1, 3, 2]];
@@ -53,13 +59,15 @@ export function addIcon(id, label, art, fn, hat) {
 }
 export const dropIcon = id => { icons[id]?.remove(); delete icons[id]; };
 export const clock = t => { $('#time').textContent = t; };
-$('#snd').textContent = muted ? 'Sound off' : 'Sound on'; $('#snd').addEventListener('click', e => { mute(!muted); e.target.textContent = muted ? 'Sound off' : 'Sound on'; });
+const heard = () => document.querySelectorAll('.snd').forEach(b => { b.textContent = muted ? 'Sound off' : 'Sound on'; });
+/** A sound button, for screens that cover up the taskbar. */
+export const sound = b => { b.classList.add('snd'); b.addEventListener('click', () => { mute(!muted); heard(); }); heard(); return b; }; sound($('#snd')); heard();
 
 // Windows
 let z = 10; export const wins = new Set();
 export function win({ title = '', art = 'exe', w = 420, x, y, cls = '', body = '', onx, onshake, nox, top }) {
   const el = h('section', 'win ' + cls), bar = h('header'), name = h('b', '', title), bd = h('div', 'body', body), ft = h('footer'); bar.append(icon(art, 16), name); el.append(bar, bd, ft); el.style.width = `min(${w}px, calc(100vw - 16px))`; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', title); $(top ? '#over' : '#wins').append(el);
-  const W = { el, body: bd, foot: ft, bar, name, close() { el.remove(); wins.delete(W); task(); }, front() { el.style.zIndex = ++z; }, at(nx, ny) { const r = el.getBoundingClientRect(); X = Math.max(8 - r.width * .6, Math.min(innerWidth - 60, nx)); Y = Math.max(0, Math.min(innerHeight - 70, ny)); el.style.left = X + 'px'; el.style.top = Y + 'px'; }, title };
+  const W = { el, body: bd, foot: ft, bar, name, close() { el.remove(); wins.delete(W); task(); }, front() { el.style.zIndex = ++z; }, /** Back on the screen, if it has slipped off. */ fit() { W.at(Math.max(4, Math.min(innerWidth - el.offsetWidth - 4, X)), Math.max(2, Math.min(innerHeight - el.offsetHeight - (top ? 4 : 42), Y))); }, at(nx, ny) { const r = el.getBoundingClientRect(); X = Math.max(8 - r.width * .6, Math.min(innerWidth - 60, nx)); Y = Math.max(0, Math.min(innerHeight - 70, ny)); el.style.left = X + 'px'; el.style.top = Y + 'px'; }, title };
   let X, Y; const r = el.getBoundingClientRect(), free = innerHeight - 40; W.at(x === undefined ? (innerWidth - r.width) / 2 : x * (innerWidth - r.width), y === undefined ? Math.max(6, (free - r.height) * .42) : y * Math.max(0, free - r.height)); W.front();
   if (!nox) { const b = h('button', 'x'); b.setAttribute('aria-label', 'Close'); b.addEventListener('click', () => onx ? onx(W) : W.close()); bar.append(b); W.x = b; }
   let dir = 0, run = 0; el.addEventListener('pointerdown', W.front);
@@ -69,12 +77,16 @@ export function win({ title = '', art = 'exe', w = 420, x, y, cls = '', body = '
     const up = () => { bar.removeEventListener('pointermove', mv); bar.removeEventListener('pointerup', up); bar.removeEventListener('pointercancel', up); }; bar.addEventListener('pointermove', mv); bar.addEventListener('pointerup', up); bar.addEventListener('pointercancel', up);
   });
   /** Show buttons and wait for one. Prefix a label with ! to grey it out. */
-  W.choose = (...labels) => new Promise(res => { ft.replaceChildren(...labels.map((l, i) => { const b = h('button', '', l.replace(/^!/, '')); b.disabled = l[0] === '!'; b.addEventListener('click', () => res(i)); return b; })); (ft.querySelector('button:not(:disabled):last-of-type') || ft).focus?.({ preventScroll: true }); });
+  W.choose = (...labels) => new Promise(res => { ft.replaceChildren(...labels.map((l, i) => { const b = h('button', '', l.replace(/^!/, '')); b.disabled = l[0] === '!'; b.addEventListener('click', () => res(i)); return b; })); (ft.querySelector('button:not(:disabled):last-of-type') || ft).focus?.({ preventScroll: true }); if (Y + el.offsetHeight > innerHeight - (top ? 4 : 42)) W.fit(); });
   if (!cls.includes('ad')) { wins.add(W); } task(); sfx('open'); return W;
 }
+addEventListener('resize', () => wins.forEach(w => w.fit()));
 const task = () => $('#tasks').replaceChildren(...[...wins].slice(-3).map(w => { const b = h('button', '', w.name.textContent); b.addEventListener('click', w.front); return b; }));
 export const clearWins = () => { for (const w of [...wins]) w.close(); $('#wins').replaceChildren(); };
-export async function box(title, text, art = 'warn', ...btn) { const w = win({ title, art, w: 360, nox: true, top: true, body: '<div class="msg"></div>' }); const m = $('.msg', w.body); m.append(icon(art, 48), h('p', '', text)); w.at((innerWidth - w.el.offsetWidth) / 2, innerHeight * .3); if (art === 'err') sfx('error'); else sfx('ding'); const r = await w.choose(...(btn.length ? btn : ['OK'])); w.close(); return r; }
+export function box(title, text, art = 'warn', ...btn) {
+  const had = !btn.length && [...wins].find(w => w.said === title + text); if (had) { had.front(); sfx('ding'); return had.asked; } // one of each is plenty
+  const w = win({ title, art, w: 360, nox: true, top: true, body: '<div class="msg"></div>' }); const m = $('.msg', w.body); m.append(icon(art, 48), h('p', '', text)); w.at((innerWidth - w.el.offsetWidth) / 2, innerHeight * .3); if (art === 'err') sfx('error'); else sfx('ding'); w.said = title + text; return w.asked = w.choose(...(btn.length ? btn : ['OK'])).then(r => { w.close(); return r; });
+}
 
 // Talking. `on` is whichever Glenn is speaking.
 const bal = $('#bal'), shield = $('#shield'); let hintT = 0;
@@ -94,7 +106,7 @@ async function type(el, text, on, pitch = 1, skip = { now: false }) {
 export async function say(on, ...lines) {
   hush(); for (const l of lines) {
     const [t, g] = Array.isArray(l) ? l : [l]; if (g) Object.assign(on.g, g); bal.className = ''; bal.innerHTML = '<p></p><i>▼</i>'; const p = $('p', bal); p.textContent = t; place(on); shield.hidden = false; const skip = { now: false }; let go; const next = new Promise(r => { go = r; });
-    let done = false; const hit = e => { if (e.type === 'keydown' && !/^(Enter| |Escape)$/.test(e.key)) return; e.preventDefault(); if (done) go(); else skip.now = true; }; shield.addEventListener('click', hit); bal.addEventListener('click', hit); addEventListener('keydown', hit);
+    let done = false; const hit = e => { if (e.type === 'keydown' && !/^(Enter| |Escape)$/.test(e.key)) return; e.preventDefault(); const under = e.type === 'click' && document.elementsFromPoint(e.clientX, e.clientY).find(x => x !== shield); if (under?.matches?.('.snd')) return under.click(); if (done) go(); else skip.now = true; }; shield.addEventListener('click', hit); bal.addEventListener('click', hit); addEventListener('keydown', hit);
     await type(p, t, on, on.pitch || 1, skip); done = true; bal.classList.add('ready'); UW.waiting = go; await next; UW.waiting = null; shield.removeEventListener('click', hit); bal.removeEventListener('click', hit); removeEventListener('keydown', hit);
   }
   bal.hidden = shield.hidden = true;

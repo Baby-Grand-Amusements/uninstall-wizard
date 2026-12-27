@@ -20,3 +20,7 @@ test('broken saves start clean', () => {
   }
 });
 test('onclue fires once per new clue', () => { let n = 0; const a = createSave(() => store()); a.onclue = () => n++; a.clue('priya'); a.clue('priya'); assert.equal(n, 1); });
+test('how far you followed him survives a reload, until you find him', () => {
+  const s = store(), a = createSave(() => s); a.end('gone'); a.follow({ at: 'tyler', fixed: 7 }); assert.equal(createSave(() => s).chase.at, 'tyler');
+  a.end('found'); assert.equal(createSave(() => s).chase, null); assert.equal(createSave(() => store('{"chase":"art"}')).chase, null);
+});
