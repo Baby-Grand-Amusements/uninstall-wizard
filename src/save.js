@@ -1,8 +1,6 @@
 // What the computer remembers between visits: things you found, endings you reached, how the day was going when you got to the bin, and how far you'd followed him.
 const KEY = 'uninstall-wizard-save';
 export const ENDS = { gone: 'an empty bin', saved: 'a floppy disk', kept: 'one computer', found: 'a spare room' };
-/** The chapter after the delete ending. Off until it's finished; add ?missing to the address to play what there is. */
-export const CHAPTER = /\bmissing\b/.test(globalThis.location?.search || '');
 export function createSave(getStore) {
   let d = {}; try { d = JSON.parse(getStore().getItem(KEY)) || {}; } catch {}
   const list = (a, ok) => new Set(Array.isArray(a) ? a.filter(ok) : []), plain = o => o && typeof o === 'object' && !Array.isArray(o) ? o : null;

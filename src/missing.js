@@ -1,6 +1,6 @@
 // Missing Somebody. You deleted him, and he left before you did it.
 import { $, h, S, UW, sleep, say, hint, hush, box, icon, icons, addIcon, dropIcon, clock, clearWins, phone, once, sound } from './os.js';
-import { makeGlenn, ALL } from './glenn.js'; import { sfx, play } from './audio.js'; import { G, glennAt } from './uninstall.js'; import { askBrad, card } from './ending.js'; import { save, CHAPTER } from './save.js'; import { school } from './school.js'; import { art } from './art.js'; import { tyler } from './tyler.js'; import { plain } from './plain.js';
+import { makeGlenn, ALL } from './glenn.js'; import { sfx, play } from './audio.js'; import { G, glennAt } from './uninstall.js'; import { askBrad, card } from './ending.js'; import { save } from './save.js'; import { school } from './school.js'; import { art } from './art.js'; import { tyler } from './tyler.js'; import { plain } from './plain.js';
 
 const BARE = { ...ALL, hat: 0 };
 const dark = async (...lines) => { const b = $('#black'); b.hidden = false; b.className = 'later'; b.innerHTML = ''; await sleep(600); for (const t of lines) { b.textContent = t; await sleep(1500 + t.length * 32); b.textContent = ''; await sleep(500); } };
@@ -14,7 +14,7 @@ async function follow(from = 0) { for (const [name, words, go] of WAY.slice(from
 
 /** The next morning, at the District Office. Comes back true if you go after him. */
 export async function missing() {
-  if (S.end ? S.end !== 'gone' || !CHAPTER : 0) return; S.end = 'gone'; $('#modern').hidden = true; $('#bal').hidden = true; UW.goOff = null; UW.off = 0; const was = S.chase, from = was ? WAY.findIndex(w => w[0] === was.at) : -1;
+  if (S.end && S.end !== 'gone') return; S.end = 'gone'; $('#modern').hidden = true; $('#bal').hidden = true; UW.goOff = null; UW.off = 0; const was = S.chase, from = was ? WAY.findIndex(w => w[0] === was.at) : -1;
   if (from < 0) await dark('The next morning'); else { S.fixed = +was.fixed || 0; S.start = Date.now() - (+was.spent || 0); } clearWins(); G.el?.remove(); for (const id of Object.keys(icons)) dropIcon(id); $('#junk').replaceChildren(); const s = $('#screen'); s.style.background = '#5d6b8c'; s.classList.add('papered'); clock('8:05 AM'); play(null); if (from >= 0) { S.found = 1; $('#black').hidden = true; return follow(from); }
   addIcon('pc', 'Office Computer', 'pc', () => box('Office Computer', 'District Office, Computer 1.\n\nIt’s been correcting people since yesterday afternoon.', 'pc')); $('#black').hidden = true; sfx('disk'); await sleep(700);
   const c = glennAt(.1, 1, { parts: { ...BARE }, wear: 'cup', pose: 'hold', face: 'side' }); if (phone()) c.style.left = '8px'; await sleep(500);
