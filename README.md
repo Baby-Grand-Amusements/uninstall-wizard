@@ -6,7 +6,7 @@
 
 <p align="center">It's June 2004. Remove Spell Castle from Computer 9 before the truck comes.<br>The uninstall wizard is an actual wizard.</p>
 
-<p align="center"><a href="https://dills122.github.io/uninstall-wizard/"><b>Play it in your browser</b></a></p>
+<p align="center"><a href="https://baby-grand-amusements.github.io/uninstall-wizard/"><b>Play it in your browser</b></a></p>
 
 A short comedy game that happens inside an old school computer. The wizard's name is Glenn, he has lived there for seven years, and he has some ideas about how to stay. There are four endings, and one of them is hidden. Another takes a while to get to. It runs in any modern browser, on desktop or phone.
 
@@ -19,7 +19,7 @@ A short comedy game that happens inside an old school computer. The wizard's nam
 
 ## Play
 
-**[Play online](https://dills122.github.io/uninstall-wizard/)**, nothing to install. The main game can’t be saved partway, so play it in one go. It does remember which endings you’ve found, and lets you go back to the last big choice. If the story carries on after that, it remembers how far you got. All you need is a mouse or a finger. Turn the sound on if you can.
+**[Play online](https://baby-grand-amusements.github.io/uninstall-wizard/)**, nothing to install. The main game can’t be saved partway, so play it in one go. It does remember which endings you’ve found, and lets you go back to the last big choice. If the story carries on after that, it remembers how far you got. All you need is a mouse or a finger. Turn the sound on if you can.
 
 To run it yourself, you need [Node.js](https://nodejs.org) 20.11 or newer.
 
